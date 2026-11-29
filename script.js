@@ -273,10 +273,10 @@ tick(); setInterval(tick, 1000);
       {
         seats = (info && info.seats > 0) ? info.seats : 1;   // the sheet script decides (listed guests, or the default for unlisted names)
         seatsFor = norm(name);
-        for (let i = 1; i <= seats; i++) guestSel.add(new Option(String(i), String(i)));
+        for (let i = 1; i <= seats; i++) guestSel.add(new Option(i === 1 ? "Just me" : "Me + " + (i - 1) + (i === 2 ? " guest" : " guests"), String(i)));
         guestSel.value = String(seats);
         seatPick.classList.remove("hidden");
-        showSeatMsg(seats === 1 ? "We have reserved 1 seat for you." : "We have reserved " + seats + " seats for you.", false);
+        showSeatMsg(seats === 1 ? "We have reserved 1 seat for you." : "We have reserved " + seats + " seats for you (you and " + (seats === 2 ? "a plus one" : (seats - 1) + " guests") + ").", false);
       }
     }catch(err){
       showSeatMsg("Couldn’t check your seats. Check your internet and try again.", true);
