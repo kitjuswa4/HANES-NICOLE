@@ -257,7 +257,21 @@ tick(); setInterval(tick, 1000);
   // ---- Seat lookup: reads the allowed seats for this guest from the "Guests" tab of your Google Sheet ----
   const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const fullName = () => (form.firstName.value.trim() + " " + form.lastName.value.trim()).trim();
-  function resetSeats(){ seats = 0; seatsFor = ""; seatPick.classList.add("hidden"); guestSel.innerHTML = ""; }
+  const guestNames = document.getElementById("guestNames"), guestList = document.getElementById("guestNameList");
+  // One text box per extra guest ("Me + 2 guests" = 2 boxes). Names already typed are kept.
+  function renderGuestInputs(){
+    const n = seats > 1 ? Math.max(0, parseInt(guestSel.value, 10) - 1) : 0;
+    const old = Array.from(guestList.querySelectorAll("input")).map(i => i.value);
+    guestList.innerHTML = "";
+    for (let i = 0; i < n; i++){
+      const lab = document.createElement("label"); lab.className = "gn"; lab.htmlFor = "guestName" + (i + 1); lab.textContent = "Guest " + (i + 1);
+      const inp = document.createElement("input"); inp.type = "text"; inp.id = "guestName" + (i + 1); inp.autocomplete = "off"; inp.placeholder = "Full name"; inp.value = old[i] || "";
+      guestList.append(lab, inp);
+    }
+    guestNames.classList.toggle("hidden", n === 0);
+  }
+  guestSel.addEventListener("change", renderGuestInputs);
+  function resetSeats(){ seats = 0; seatsFor = ""; seatPick.classList.add("hidden"); guestSel.innerHTML = ""; renderGuestInputs(); }
   function showSeatMsg(text, isError){ seatMsg.textContent = text; seatMsg.className = isError ? "error" : ""; }
   async function lookupSeats(){
     const yes = form.attending.value === "Yes";
@@ -277,6 +291,7 @@ tick(); setInterval(tick, 1000);
         for (let i = 1; i <= seats; i++) guestSel.add(new Option(i === 1 ? "Just me" : "Me + " + (i - 1) + (i === 2 ? " guest" : " guests"), String(i)));
         guestSel.value = String(seats);
         if (seats > 1) seatPick.classList.remove("hidden");   // 1 seat = nothing to choose
+        renderGuestInputs();
         showSeatMsg(seats === 1 ? "We have reserved 1 seat for you." : "We have reserved " + seats + " seats for you (you and " + (seats === 2 ? "a plus one" : (seats - 1) + " guests") + ").", false);
       }
     }catch(err){
@@ -309,9 +324,19 @@ tick(); setInterval(tick, 1000);
       await lookupSeats();
       if (!seats){ return; }                               // name not on the guest list yet
     }
+    let gNames = "";
+    if (yes && guestList.children.length){
+      const list = Array.from(guestList.querySelectorAll("input")).map(i => i.value.trim());
+      if (list.some(v => !v)){
+        msg.className = "error";
+        msg.textContent = "Please type the name of each guest you are bringing, or choose a smaller number above.";
+        return;
+      }
+      gNames = list.map((v, i) => (i + 1) + ". " + v).join("; ");
+    }
     const data = {
       name: fullName(), first: form.firstName.value.trim(), last: form.lastName.value.trim(), attending: form.attending.value,
-      guests: yes ? (CONFIG.scriptUrl ? guestSel.value : "") : "0", note: form.note.value.trim()
+      guests: yes ? (CONFIG.scriptUrl ? guestSel.value : "") : "0", guestNames: gNames, note: form.note.value.trim()
     };
     if (CONFIG.scriptUrl){                                // save to Google Sheet
       btn.disabled = true; btn.textContent = "Sending…";
