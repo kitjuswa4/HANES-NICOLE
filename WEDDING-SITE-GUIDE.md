@@ -90,11 +90,13 @@ Open `config.js`. Change only the text between the quotes. Keep the quotes, comm
 
 | Setting | What it controls | Example |
 |---|---|---|
-| `weddingDate` | The countdown, the big "01 10 27", the date line, and the "2:30 in the afternoon" line | `"2027-01-10T14:30:00+08:00"` (format `YYYY-MM-DDTHH:MM:SS+08:00`) |
+| `weddingDate` | The countdown, the big "01 10 27", the date line, and the "3:00 in the afternoon" line | `"2027-01-10T15:00:00+08:00"` (format `YYYY-MM-DDTHH:MM:SS+08:00`) |
 | `bride`, `groom` | Names used across the whole page | `"Nicole"`, `"Hanes"` |
 | `city` | The line at the bottom of the first page | `"San Jose del Monte, Bulacan"` |
-| `arrivalTime` | The arrival time in the FAQs | `"1:00 PM"` |
-| `ceremonyTime` | The ceremony time in the FAQs | `"2:30 PM"` |
+| `arrivalTime` | The arrival time (Ceremony card and FAQs) | `"2:30 PM"` |
+| `ceremonyTime` | The ceremony time (Ceremony card and FAQs) | `"3:00 PM"` |
+| `receptionTime` | The reception start time (Reception card) | `"5:00 PM"` |
+| `receptionEnd` | The reception end time (FAQs) | `"10:00 PM"` |
 | `ceremony` / `reception` | Venue `name`, `address`, and `map` link (name and address show on the venue cards) | see the file |
 | `rsvpDeadline` | The reply deadline shown in the RSVP section and FAQs | `"December 15, 2026"` |
 | `contacts` | Names and phone numbers in the FAQ "How can I RSVP?" | `{ name: "Nicole", phone: "+63 9XX XXX XXXX" }` |
@@ -131,7 +133,7 @@ Press `Ctrl+F` in VS Code to find any text. Each section is a block that starts 
 Above these is the **intro** (the envelope), and below them is the footer.
 
 **Things you should review and edit**
-- **FAQs:** the answers about plus ones, kids, photos, and "until what time is the program" (9:00 PM) are samples. Rewrite them to match your plans.
+- **FAQs:** the answers about plus ones, kids, photos, and "until what time is the program" (10:00 PM) are samples. Rewrite them to match your plans.
 - **Gift guide:** the wording is general. Add your own message.
 - **Attire guide:** the wording and the colored dots under each group are samples. The dots look like `<span style="background:#1D3A2C"></span>`. Change the color code to change a dot.
 

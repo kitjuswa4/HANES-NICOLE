@@ -7,13 +7,15 @@
    ========================================================================== */
 
 const CONFIG = {
-  weddingDate: "2027-01-10T14:30:00+08:00",       // ceremony date and time (Philippine time)
+  weddingDate: "2027-01-10T15:00:00+08:00",       // ceremony date and time (Philippine time)
   bride: "Nicole",
   groom: "Hanes",
   city: "San Jose del Monte, Bulacan",
 
-  arrivalTime: "1:00 PM",
-  ceremonyTime: "2:30 PM",
+  arrivalTime: "2:30 PM",
+  ceremonyTime: "3:00 PM",
+  receptionTime: "5:00 PM",
+  receptionEnd: "10:00 PM",
 
   ceremony:  { name: "Capilla de Sta. Rita de Cascia", address: "San Jose del Monte, Bulacan", map: "https://maps.app.goo.gl/MbW8D1U3Pui7ymQH8" },
   reception: { name: "Catalina Events Place Rental",  address: "San Jose del Monte, Bulacan", map: "https://maps.app.goo.gl/7eY4jj8LQwDornxM8" },

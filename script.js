@@ -29,6 +29,7 @@ const timeLong = (() => {
 const VALUES = {
   bride: CONFIG.bride, groom: CONFIG.groom, city: CONFIG.city, cityUpper: CONFIG.city.toUpperCase(),
   arrivalTime: CONFIG.arrivalTime, ceremonyTime: CONFIG.ceremonyTime,
+  receptionTime: CONFIG.receptionTime, receptionEnd: CONFIG.receptionEnd,
   ceremonyName: CONFIG.ceremony.name, ceremonyAddress: CONFIG.ceremony.address,
   receptionName: CONFIG.reception.name, receptionAddress: CONFIG.reception.address,
   rsvpDeadline: CONFIG.rsvpDeadline,
@@ -134,11 +135,12 @@ function woman(o = {}) {
       <path d="M-14 86H14L21 200H3L0 112L-3 200H-21Z" fill="${pants}"/>
       <ellipse cx="-12" cy="202" rx="9" ry="3.200" fill="#1a1512"/><ellipse cx="12" cy="202" rx="9" ry="3.200" fill="#1a1512"/>`;
   } else {
-    const hem = style === "maxi" ? 190 : 206, spread = style === "maxi" ? 22 : 26;
+    const hem = style === "maxi" ? 190 : style === "cocktail" ? 152 : 206, spread = style === "maxi" ? 22 : style === "cocktail" ? 24 : 26;
     const sl = sleeve === "cap" ? `<path d="M-14 38L-24 60L-12 57Z" fill="${g}"/><path d="M14 38L24 60L12 57Z" fill="${g}"/>`
              : sleeve === "short" ? `<path d="M-14 38L-25 66L-13 64Z" fill="${g}"/><path d="M14 38L25 66L13 64Z" fill="${g}"/>`
              : `<path d="M-11 38L-9 52M11 38L9 52" stroke="${g}" stroke-width="2.500"/>`;
-    const legs = style === "maxi" ? `<path d="M-8 188H-3V200H-8Z M3 188H8V200H3Z" fill="${SKIN}"/>` : "";
+    const legs = style === "maxi" ? `<path d="M-8 188H-3V200H-8Z M3 188H8V200H3Z" fill="${SKIN}"/>`
+               : style === "cocktail" ? `<path d="M-8 150H-3V200H-8Z M3 150H8V200H3Z" fill="${SKIN}"/><ellipse cx="-5.500" cy="202" rx="6" ry="3" fill="#1a1512"/><ellipse cx="5.500" cy="202" rx="6" ry="3" fill="#1a1512"/>` : "";
     body = `${arms}${neck}
       <path d="M-13 50Q0 44 13 50L11 82H-11Z" fill="${g}"/>
       <path d="M-11 78Q-15 120 -${spread} ${hem}H${spread}Q15 120 11 78Z" fill="${g}"/>
@@ -151,9 +153,9 @@ function woman(o = {}) {
 const FIGS = {
   sponsors: [man(), woman({ gown: "#C98C94", sleeve: "cap" }), man(), woman({ gown: "#D9A3A6", sleeve: "cap" }), man(), woman({ gown: "#B97983", sleeve: "cap" })],
   entourage: [man(), woman({ gown: "#8E9A6C", sleeve: "strap" }), man(), woman({ gown: "#1F5A3F", sleeve: "strap" }), man(), woman({ gown: "#1D3A2C", sleeve: "strap" })],
-  guests: [man({ barong: false, top: "#6E7A55", pants: "#CDBB9C", short: false }), woman({ style: "maxi", gown: "#9AA57A", sleeve: "strap" }),
-           man({ barong: false, top: "#A5805F", pants: "#1E1B19", short: true }), woman({ style: "slacks", top: "#7A4F3A" }),
-           man({ barong: true }), woman({ style: "maxi", gown: "#6F7A4C", sleeve: "short" })]
+  guests: [man({ barong: false, top: "#6E7A55", pants: "#1E1B19", short: false }), woman({ style: "gown", gown: "#6F7A4C", sleeve: "strap" }),
+           man({ barong: false, top: "#A5805F", pants: "#CDBB9C", short: true }), woman({ style: "cocktail", gown: "#8A5A3B", sleeve: "short" }),
+           man({ barong: false, top: "#3F5A4A", pants: "#1E1B19", short: true }), woman({ style: "cocktail", gown: "#9AA57A", sleeve: "strap" })]
 };
 document.querySelectorAll("[data-fig]").forEach(el => {
   const list = FIGS[el.dataset.fig] || [];
