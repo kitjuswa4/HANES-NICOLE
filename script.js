@@ -231,7 +231,7 @@ tick(); setInterval(tick, 1000);
    ========================================================== */
 (function setupRsvp(){
   if (!document.getElementById("rsvpForm")) return;      // RSVP section was removed
-  const form = document.getElementById("rsvpForm"), extra = document.getElementById("extra");
+  const form = document.getElementById("rsvpForm");
   const msg = document.getElementById("msg"), btn = document.getElementById("sendBtn");
   const box = document.getElementById("rsvpBox"), gate = document.getElementById("gate");
   const rsvpBtn = document.getElementById("rsvpBtn"), note = document.getElementById("rsvpNote");
@@ -252,8 +252,6 @@ tick(); setInterval(tick, 1000);
     if (ok){ gate.hidden = true; form.hidden = false; }
     else { g.className = "error"; g.textContent = "That code isn’t right. Please check your invitation message."; }
   });
-  form.addEventListener("change", () => extra.classList.toggle("hidden", form.attending.value !== "Yes"));
-
   // Auto-resize the message box as the guest types
   if (form.note) {
     const autoResize = () => {
@@ -275,7 +273,7 @@ tick(); setInterval(tick, 1000);
     const yes = form.attending.value === "Yes";
     const data = {
       name: form.name.value.trim(), attending: form.attending.value,
-      guests: yes ? form.guests.value : "0", note: form.note.value.trim()
+      note: form.note.value.trim()
     };
     if (CONFIG.scriptUrl){                                // save to Google Sheet
       btn.disabled = true; btn.textContent = "Sending…";
