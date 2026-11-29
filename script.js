@@ -71,6 +71,8 @@ const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;
   const pairs = E.principal.map(p => `<div class="nm">${esc(p[0])}</div>`).join("");
   const pairsR = E.principal.map(p => `<div class="nm">${esc(p[1])}</div>`).join("");
   target.innerHTML =
+    (E.officiator ? one("Officiating Minister", "", [E.officiator]) : "") +
+    (E.groomFull && E.brideFull ? two("The Groom", [E.groomFull], "The Bride", [E.brideFull]) : "") +
     `<div class="cap">With love and the blessing of our beloved parents</div>` +
     two("Parents of the Groom", E.groomParents, "Parents of the Bride", E.brideParents) +
     `<div class="cap">To guide and support us with wisdom and love</div>` +
@@ -85,6 +87,8 @@ const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;
     two("Best Men", E.bestMen, "Maid of Honor", E.maidOfHonor) +
     `<div class="cap">To walk with us in joy, friendship, and celebration</div>` +
     two("Groomsmen", E.groomsmen, "Bridesmaids", E.bridesmaids) +
+    `<div class="cap">To scatter petals along our path</div>` +
+    two("Flower Girls", E.flowerGirls, "Escorts", E.escorts) +
     `<div class="hd" style="margin-top:34px">Wedding Bearers</div>` +
     `<div style="margin-top:10px">` + one("Ring Bearer", "To carry the symbol of our love", [E.ringBearer]) + `</div>` +
     `<div style="margin-top:16px">` + one("Bible Bearer", "To carry the symbol of our faith", [E.bibleBearer]) + `</div>` +

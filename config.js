@@ -28,21 +28,31 @@ const CONFIG = {
 };
 
 const ENTOURAGE = {
-  groomParents: ["Mr. Full Name", "Mrs. Full Name"],
-  brideParents: ["Mr. Full Name", "Mrs. Full Name"],
+  officiator: "",   // PDF left this blank. Type the officiant's name (e.g. "Rev. Fr. Full Name"); leave "" to hide it
+  groomFull: "Hanes Laurence S. San Diego",
+  brideFull: "Nicole Armie Jane S. Somido",
+  groomParents: ["Godfrey P. San Diego", "Jenalyn S. San Diego"],
+  brideParents: ["Armie S. Somido", "In memoriam, Romeo C. Somido"],
   principal: [   // [ gentleman, lady ] pairs
-    ["Mr. Full Name", "Mrs. Full Name"], ["Mr. Full Name", "Mrs. Full Name"],
-    ["Mr. Full Name", "Mrs. Full Name"], ["Mr. Full Name", "Mrs. Full Name"],
-    ["Mr. Full Name", "Mrs. Full Name"], ["Mr. Full Name", "Mrs. Full Name"]
+    ["Jay Morales", "Leonora Morales"],
+    ["Jonah Mariano", "Nymfa Credo"],
+    ["Glennford San Diego", "Aijene Serrano"],
+    ["Mark Anthony Pastor", "Aireen Abes"],
+    ["Manuel Jamora", "Marites Navarro"],
+    ["Edwin Cruz", "Marinette Indoma"],
+    ["Timothy San Diego", "Jen Gavino"],
+    ["Allan Coronado", "Angielyn Alberyo"]
   ],
-  candle: ["Full Name", "Full Name"],
-  veil:   ["Full Name", "Full Name"],
-  cord:   ["Full Name", "Full Name"],
-  bestMen: ["Full Name", "Full Name"],
-  maidOfHonor: ["Full Name"],
-  groomsmen:   ["Full Name", "Full Name", "Full Name", "Full Name"],
-  bridesmaids: ["Full Name", "Full Name", "Full Name", "Full Name"],
-  ringBearer: "Full Name",
-  bibleBearer: "Full Name",
-  coinBearer: "Full Name"
+  candle: ["Christian Jay Emmanuel Morales", "Kirsten Chloe Bautista"],
+  veil:   ["Prince Isaiah San Diego", "Angela Mae Acibal"],
+  cord:   ["Mart Jayzon Navarro", "Irish Cabatingan"],
+  bestMen: ["Jefferson SD. Andaya"],
+  maidOfHonor: ["Catherine Joan Villa"],
+  groomsmen:   ["Rolando Ramos Jr.", "Guile Jimenez", "Jose Charlie Gallego", "Jasper David Abes"],
+  bridesmaids: ["Queency Khen Gulay", "Jaymee Figueroa", "Joanna Marie Bungualan", "Arish Janae Beri"],
+  flowerGirls: ["Mikaela Angel Acibal", "Mera Feliz Cosico", "Ysabella Louise Gabat", "Kaela Elish Gallardo", "Cia Joie San Diego"],
+  escorts: ["Roshan Zett Serrano", "Yoshiro Kaibara", "Aehan"],
+  ringBearer: "Riyuki Somido",
+  bibleBearer: "Mike Angelo Acibal",
+  coinBearer: "Rosh Jibriel Serrano"
 };
