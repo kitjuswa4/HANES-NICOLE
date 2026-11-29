@@ -224,6 +224,8 @@
   .hidden{display:none}
   form .btn,#gate .btn{width:100%;margin-top:26px;background:var(--choc);color:var(--cream);border-color:var(--choc)}
   form .btn:hover,#gate .btn:hover{background:var(--choc-2);border-color:var(--choc-2)}
+  #seatMsg{margin:14px 0 0;font:italic 400 1rem/1.4 var(--body)}
+  #seatMsg.error{font-style:normal;color:#8E2A2A}
   #msg,#gmsg{margin-top:18px;text-align:center;font:italic 400 1.3rem var(--body)}
   #msg.error,#gmsg.error{font:400 1rem var(--body);font-style:normal;color:#8E2A2A}
   footer{background:var(--champ);color:var(--cocoa);text-align:center;padding:56px 24px calc(56px + env(safe-area-inset-bottom))}
