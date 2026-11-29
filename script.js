@@ -256,34 +256,35 @@ tick(); setInterval(tick, 1000);
   });
   // ---- Seat lookup: reads the allowed seats for this guest from the "Guests" tab of your Google Sheet ----
   const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const fullName = () => (form.firstName.value.trim() + " " + form.lastName.value.trim()).trim();
   function resetSeats(){ seats = 0; seatsFor = ""; seatPick.classList.add("hidden"); guestSel.innerHTML = ""; }
   function showSeatMsg(text, isError){ seatMsg.textContent = text; seatMsg.className = isError ? "error" : ""; }
   async function lookupSeats(){
     const yes = form.attending.value === "Yes";
     extra.classList.toggle("hidden", !yes);
     if (!yes || !CONFIG.scriptUrl) return;                 // no sheet connected: skip the guest count
-    const name = form.name.value.trim();
-    if (!name){ resetSeats(); showSeatMsg("Please type your full name above so we can find your reserved seats.", true); return; }
+    const name = fullName();
+    if (!form.firstName.value.trim() || !form.lastName.value.trim()){ resetSeats(); showSeatMsg("Please type your first and last name above so we can find your reserved seats.", true); return; }
     if (norm(name) === seatsFor && seats) return;           // already checked this name
     resetSeats(); showSeatMsg("Checking your reserved seats…", false);
     try{
-      const res = await fetch(CONFIG.scriptUrl + "?action=seats&name=" + encodeURIComponent(name));
+      const res = await fetch(CONFIG.scriptUrl + "?action=seats&first=" + encodeURIComponent(form.firstName.value.trim()) + "&last=" + encodeURIComponent(form.lastName.value.trim()));
       const info = await res.json();
-      if (form.attending.value !== "Yes" || norm(form.name.value) !== norm(name)) return;   // changed while loading
+      if (form.attending.value !== "Yes" || norm(fullName()) !== norm(name)) return;   // changed while loading
       {
         seats = (info && info.seats > 0) ? info.seats : 1;   // the sheet script decides (listed guests, or the default for unlisted names)
         seatsFor = norm(name);
         for (let i = 1; i <= seats; i++) guestSel.add(new Option(i === 1 ? "Just me" : "Me + " + (i - 1) + (i === 2 ? " guest" : " guests"), String(i)));
         guestSel.value = String(seats);
-        seatPick.classList.remove("hidden");
+        if (seats > 1) seatPick.classList.remove("hidden");   // 1 seat = nothing to choose
         showSeatMsg(seats === 1 ? "We have reserved 1 seat for you." : "We have reserved " + seats + " seats for you (you and " + (seats === 2 ? "a plus one" : (seats - 1) + " guests") + ").", false);
       }
     }catch(err){
       showSeatMsg("Couldn’t check your seats. Check your internet and try again.", true);
     }
   }
-  form.addEventListener("change", (e) => { if (e.target.name === "attending" || e.target.name === "name") lookupSeats(); });
-  form.name.addEventListener("input", () => { if (seatsFor && norm(form.name.value) !== seatsFor){ resetSeats(); showSeatMsg("", false); } });
+  form.addEventListener("change", (e) => { if (e.target.name === "attending" || e.target.name === "firstName" || e.target.name === "lastName") lookupSeats(); });
+  [form.firstName, form.lastName].forEach(el => el.addEventListener("input", () => { if (seatsFor && norm(fullName()) !== seatsFor){ resetSeats(); showSeatMsg("", false); } }));
 
   // Auto-resize the message box as the guest types
   if (form.note) {
@@ -298,9 +299,9 @@ tick(); setInterval(tick, 1000);
     e.preventDefault();
     msg.className = "";
     if (form.website.value) return;                       // bot caught
-    if (!form.name.value.trim() || !form.attending.value){
+    if (!form.firstName.value.trim() || !form.lastName.value.trim() || !form.attending.value){
       msg.className = "error";
-      msg.textContent = "Please enter your name and choose whether you can attend.";
+      msg.textContent = "Please enter your first and last name and choose whether you can attend.";
       return;
     }
     const yes = form.attending.value === "Yes";
@@ -309,7 +310,7 @@ tick(); setInterval(tick, 1000);
       if (!seats){ return; }                               // name not on the guest list yet
     }
     const data = {
-      name: form.name.value.trim(), attending: form.attending.value,
+      name: fullName(), first: form.firstName.value.trim(), last: form.lastName.value.trim(), attending: form.attending.value,
       guests: yes ? (CONFIG.scriptUrl ? guestSel.value : "") : "0", note: form.note.value.trim()
     };
     if (CONFIG.scriptUrl){                                // save to Google Sheet

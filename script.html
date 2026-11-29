@@ -281,8 +281,11 @@
       </div>
 
       <form id="rsvpForm" novalidate>
-        <label for="name">Full name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="firstName">First Name</label>
+        <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
+
+        <label for="lastName">Last Name</label>
+        <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
 
         <label id="attLabel">Can you attend?</label>
         <div class="choice" role="radiogroup" aria-labelledby="attLabel">
