@@ -271,7 +271,7 @@ tick(); setInterval(tick, 1000);
       const info = await res.json();
       if (form.attending.value !== "Yes" || norm(form.name.value) !== norm(name)) return;   // changed while loading
       {
-        seats = (info && info.found && info.seats > 0) ? info.seats : 1;   // names not on the list get 1 seat
+        seats = (info && info.seats > 0) ? info.seats : 1;   // the sheet script decides (listed guests, or the default for unlisted names)
         seatsFor = norm(name);
         for (let i = 1; i <= seats; i++) guestSel.add(new Option(String(i), String(i)));
         guestSel.value = String(seats);
