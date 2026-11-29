@@ -224,6 +224,7 @@
   .hidden{display:none}
   form .btn,#gate .btn{width:100%;margin-top:26px;background:var(--choc);color:var(--cream);border-color:var(--choc)}
   form .btn:hover,#gate .btn:hover{background:var(--choc-2);border-color:var(--choc-2)}
+  .seatNote{margin:10px 0 4px;font:italic 400 .88rem/1.45 var(--body);color:#7A5A44;text-align:left}
   #guestNameList input{margin-bottom:10px}
   #guestNameList .gn{display:block;font:italic 400 .95rem var(--body);margin:6px 0 4px;text-align:left}
   #seatMsg{margin:14px 0 0;font:italic 400 1rem/1.4 var(--body)}
