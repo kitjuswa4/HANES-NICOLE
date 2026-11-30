@@ -19,6 +19,7 @@
     --script:"Pinyon Script","Snell Roundhand",cursive;
     /* embossed flowers picture (a soft white/dark relief overlay, so it works on any background color) */
     --emb:url("assets/emboss.png");
+    --wm:url("assets/watermark.jpg");
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#E8DEC8}
@@ -103,10 +104,12 @@
   /* ================= PAGE ================= */
   #invitation{visibility:hidden;opacity:0;transition:opacity 1s ease;background:#E8DEC8}
   #invitation.show{visibility:visible;opacity:1}
-  .page{max-width:540px;margin:0 auto;background:#E8DEC8;overflow:hidden;box-shadow:0 0 90px rgba(69,44,31,.18)}
-  .sec{padding:76px 26px;text-align:center;background:#E8DEC8}
-  .light{background:#E8DEC8;color:var(--cream)}
-  .dark{background:#E8DEC8;color:var(--cocoa)}
+  .page{position:relative;isolation:isolate;max-width:540px;margin:0 auto;background:#E8DEC8;overflow:hidden;box-shadow:0 0 90px rgba(69,44,31,.18)}
+  .page::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,540px);z-index:0;pointer-events:none;
+                background:var(--wm) center top/100% auto repeat-y;mix-blend-mode:multiply;opacity:.42;filter:contrast(1.22)}
+  .sec{position:relative;z-index:1;padding:76px 26px;text-align:center;background:transparent}
+  .light{background:transparent;color:var(--cream)}
+  .dark{background:transparent;color:var(--cocoa)}
   .display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.98;
            font-size:clamp(2.9rem,14.5vw,4.5rem)}
   .eyebrow{font:600 .78rem var(--body);letter-spacing:.2em;text-transform:uppercase}
@@ -116,7 +119,7 @@
        font:600 .82rem var(--body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;
        -webkit-tap-highlight-color:transparent;line-height:1.2}
   .btn:hover{background:#35201A;border-color:#35201A}
-  .btn.ghost{background:transparent;color:#452C1F;border-color:#452C1F}
+  .btn.ghost{background:rgba(232,222,200,.72);color:#452C1F;border-color:#452C1F}
   .btn.ghost:hover{background:#452C1F;color:#E8DEC8}
   .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #B58A3C;outline-offset:3px}
   .btn:disabled{opacity:.6;cursor:default}
@@ -171,10 +174,10 @@
   .cd span{font:500 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
   .cdwrap i{font:400 1.8rem/1.2 var(--display);font-style:normal}
 
-  .vcard{border:1px solid var(--line);border-radius:16px;padding:28px 20px 30px;margin:26px 0 0;background:#E8DEC8}
+  .vcard{border:3px solid var(--cream);border-radius:16px;padding:28px 20px 30px;margin:26px 0 0;background:rgba(232,222,200,.72)}
   .vcard .ill{max-width:340px;margin:18px auto 20px}
   .vcard .ill img ~ svg{display:none}
-  .vcard .ill:has(img){background:#E8DEC8;border-radius:12px;overflow:hidden}
+  .vcard .ill:has(img){background:transparent;border-radius:12px;overflow:hidden}
   .vcard .ill img{width:100%;height:auto;mix-blend-mode:multiply}
   .vcard .ill svg{width:100%;height:auto;color:var(--cream)}
   .vcard h3{font:600 1.05rem var(--body);letter-spacing:.12em;text-transform:uppercase}
@@ -191,7 +194,7 @@
   .gift p{max-width:340px;margin:0 auto 14px;font-size:1rem}
   .att h3{font:600 1rem var(--body);letter-spacing:.14em;text-transform:uppercase;margin:44px 0 10px}
   .att p{max-width:330px;margin:0 auto 8px;font-size:.98rem}
-  .figs{margin:22px auto 0;max-width:380px;background:#E8DEC8;border-radius:14px;padding:16px 8px 8px}
+  .figs{margin:22px auto 0;max-width:380px;background:transparent;border-radius:14px;padding:16px 8px 8px}
   .figs img{width:100%;mix-blend-mode:multiply}
   .figs img ~ svg{display:none}
   .figs svg{width:100%;height:auto;display:block}
@@ -211,7 +214,7 @@
   .rsvp .note{max-width:320px;margin:18px auto 0;font-size:.92rem;color:var(--mute)}
   #rsvpBox{margin-top:34px;text-align:left}
   #rsvpBox[hidden],#gate[hidden]{display:none}
-  form,#gate{background:#E8DEC8;border:1px solid var(--line);color:var(--cocoa);padding:28px 22px}
+  form,#gate{background:rgba(232,222,200,.86);border:1px solid var(--line);color:var(--cocoa);padding:28px 22px}
   label{display:block;font:600 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;margin:20px 0 6px}
   #gate label{margin-top:0}
   input,select,textarea{width:100%;min-height:50px;padding:12px 14px;-webkit-appearance:none;appearance:none;border:1px solid #BBA88A;
@@ -234,7 +237,7 @@
   #seatMsg.error{font-style:normal;color:#8E2A2A}
   #msg,#gmsg{margin-top:18px;text-align:center;font:italic 400 1.3rem var(--body)}
   #msg.error,#gmsg.error{font:400 1rem var(--body);font-style:normal;color:#8E2A2A}
-  footer{background:#E8DEC8;color:var(--cocoa);text-align:center;padding:56px 24px calc(56px + env(safe-area-inset-bottom))}
+  footer{position:relative;z-index:1;background:transparent;color:var(--cocoa);text-align:center;padding:56px 24px calc(56px + env(safe-area-inset-bottom))}
   footer .script{font:400 2.2rem var(--script)}
   footer small{display:block;margin-top:6px;font:500 .72rem var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.8}
 
