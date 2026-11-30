@@ -39,7 +39,7 @@
   @keyframes embTL{from{opacity:0;transform:translate(-16px,-16px)}to{opacity:.9;transform:none}}
   @keyframes embBR{from{opacity:0;transform:rotate(180deg) translate(-16px,-16px)}to{opacity:.9;transform:rotate(180deg)}}
   .intro > *:not(.emb){position:relative;z-index:1}
-  .save .emb{width:min(44vw,236px);opacity:.92}
+  .save .emb{display:none}
 
   /* ================= INTRO ================= */
   .intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
