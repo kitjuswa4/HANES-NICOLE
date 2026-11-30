@@ -274,3 +274,7 @@
 /* names on the card (replaces the leaf) */
 .p-names{display:block;font:400 calc(var(--w)*.082)/1.2 var(--script);color:#452C1F;margin-bottom:calc(var(--w)*.035);white-space:nowrap}
 .p-title{font-size:calc(var(--w)*.07);letter-spacing:.04em}
+
+.figs{max-width:480px}
+.sw{gap:14px}.sw span{width:26px;height:26px}
+.figs img{mix-blend-mode:normal}
