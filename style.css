@@ -260,3 +260,17 @@
   overflow-y: hidden;
   box-sizing: border-box;
 }
+/* ===== rectangular lace envelope (overrides) ===== */
+.stage{--w:min(90vw,460px,calc((100vh - 150px)/.95));margin-top:calc(var(--w)*.3)}
+.envelope{aspect-ratio:480/300;perspective:1500px}
+.e-back{background:none;box-shadow:0 30px 40px -14px rgba(69,44,31,.4)}
+.e-back svg{display:block;width:100%;height:100%}
+.e-flap{height:60.67%}
+.e-paper{left:7%;top:7%;width:86%;height:88%;padding-top:calc(var(--w)*.06)}
+.intro.open .e-paper{transform:translateY(-62%)}
+.p-title{font-size:calc(var(--w)*.1)}
+.intro.open .intro-hint{opacity:0}
+
+/* names on the card (replaces the leaf) */
+.p-names{display:block;font:400 calc(var(--w)*.082)/1.2 var(--script);color:#452C1F;margin-bottom:calc(var(--w)*.035);white-space:nowrap}
+.p-title{font-size:calc(var(--w)*.07);letter-spacing:.04em}

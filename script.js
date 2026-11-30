@@ -209,7 +209,7 @@ function proceed(){
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const t = reduce ? [0, 0] : [550, 1600];
   setTimeout(revealInvitation, t[0]);           // fade into the invitation
-  setTimeout(() => { intro.classList.add("gone"); main.focus({ preventScroll: true }); }, t[1]);
+  setTimeout(() => { intro.classList.add("gone"); main.focus({ preventScroll: true }); document.body.classList.remove("locked"); }, t[1]);
 }
 function openInvite(){
   if (intro.classList.contains("go")) return;
@@ -217,11 +217,15 @@ function openInvite(){
   if (reduce) return proceed();
   if (!intro.classList.contains("open")){       // 1st tap: the flap opens and the paper slides up
     intro.classList.add("open"); openedAt = Date.now();
-    autoT = setTimeout(proceed, 4200);          // then the invitation appears by itself
+    autoT = setTimeout(proceed, 2900);          // then the invitation appears by itself
     return;
   }
-  if (Date.now() - openedAt > 2000) proceed();  // tap again to skip ahead
+  if (Date.now() - openedAt > 900) proceed();   // tap again to continue
 }
+// scrolling / swiping / keys also continue, so the page is never "stuck" on the envelope
+["wheel","touchmove","keydown"].forEach(ev => window.addEventListener(ev, () => {
+  if (intro && intro.classList.contains("open") && Date.now() - openedAt > 900) proceed();
+}, { passive: true }));
 if (intro) intro.addEventListener("click", openInvite);
 setupReveal();
 if (!intro){ main.classList.add("show"); document.body.classList.remove("locked"); }   // no intro on the page: show the invitation straight away
