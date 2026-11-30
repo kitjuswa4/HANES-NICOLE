@@ -201,15 +201,28 @@ function revealInvitation(){
   document.body.classList.remove("locked");
   window.scrollTo(0, 0);
 }
-function openInvite(){
+let autoT = null, openedAt = 0;
+function proceed(){
   if (intro.classList.contains("go")) return;
-  intro.classList.add("go");                    // text + envelope lift away (no opening animation)
+  clearTimeout(autoT);
+  intro.classList.add("go");                    // envelope fades away
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const t = reduce ? [0, 0] : [550, 1600];
   setTimeout(revealInvitation, t[0]);           // fade into the invitation
   setTimeout(() => { intro.classList.add("gone"); main.focus({ preventScroll: true }); }, t[1]);
 }
-if (env) env.addEventListener("click", openInvite);
+function openInvite(){
+  if (intro.classList.contains("go")) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return proceed();
+  if (!intro.classList.contains("open")){       // 1st tap: the flap opens and the paper slides up
+    intro.classList.add("open"); openedAt = Date.now();
+    autoT = setTimeout(proceed, 4200);          // then the invitation appears by itself
+    return;
+  }
+  if (Date.now() - openedAt > 2000) proceed();  // tap again to skip ahead
+}
+if (intro) intro.addEventListener("click", openInvite);
 setupReveal();
 if (!intro){ main.classList.add("show"); document.body.classList.remove("locked"); }   // no intro on the page: show the invitation straight away
 if (location.hash && intro){                    // links like ...#rsvp skip the envelope
