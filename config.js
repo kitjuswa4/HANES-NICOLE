@@ -22,7 +22,7 @@ const CONFIG = {
   // map: paste a Google Maps share link. Leave "" to search by venue name and address.
 
   rsvpDeadline: "December 15, 2026",
-  contacts: [ { name: "Nicole", phone: "+63 9XX XXX XXXX" }, { name: "Hanes", phone: "+63 9XX XXX XXXX" } ],
+  contacts: [ { name: "Hanes", phone: "+63 9XX XXX XXXX" }, { name: "Nicole", phone: "+63 9XX XXX XXXX" } ],
 
   scriptUrl: "https://script.google.com/macros/s/AKfycbxBcGo0zJOqXq9m2CE9_pE33AGjhcOUMJJaAIkYwwQz4uh6p-GHzVKa1jpnfU6NXWaIrA/exec",                                   // your Google Apps Script Web App URL (ends in /exec)
   fallbackEmail: "yourname@gmail.com",             // used only if scriptUrl is empty
@@ -33,7 +33,7 @@ const ENTOURAGE = {
   officiator: "",   // PDF left this blank. Type the officiant's name (e.g. "Rev. Fr. Full Name"); leave "" to hide it
   groomFull: "Hanes Laurence S. San Diego",
   brideFull: "Nicole Armie Jane S. Somido",
-  groomParents: ["Godfrey P. San Diego", "Jenalyn S. San Diego"],
+  groomParents: ["Jenalyn S. San Diego", "Godfrey P. San Diego"],
   brideParents: ["Armie S. Somido", "In memoriam, Romeo C. Somido"],
   principal: [   // [ gentleman, lady ] pairs
     ["Jay Morales", "Leonora Morales"],
@@ -42,19 +42,19 @@ const ENTOURAGE = {
     ["Mark Anthony Pastor", "Aireen Abes"],
     ["Manuel Jamora", "Marites Navarro"],
     ["Edwin Cruz", "Marinette Indoma"],
-    ["Timothy San Diego", "Jen Gavino"],
-    ["Allan Coronado", "Angielyn Alberyo"]
+    ["Timothy San Diego", "Jean Rose Gavino"],
+    ["Allan Coronado", "Angielyn Alberio"]
   ],
-  candle: ["Christian Jay Emmanuel Morales", "Kirsten Chloe Bautista"],
-  veil:   ["Prince Isaiah San Diego", "Angela Mae Acibal"],
+  candle: ["Prince Isaiah San Diego", "Angela Mae Acibal"],
+  veil:   ["Christian Jay Emmanuel Morales", "Arish Janae Beri"],
   cord:   ["Mart Jayzon Navarro", "Irish Cabatingan"],
-  bestMen: ["Jefferson SD. Andaya"],
+  bestMen: ["Jefferson Andaya"],
   maidOfHonor: ["Catherine Joan Villa"],
   groomsmen:   ["Rolando Ramos Jr.", "Guile Jimenez", "Jose Charlie Gallego", "Jasper David Abes"],
-  bridesmaids: ["Queency Khen Gulay", "Jaymee Figueroa", "Joanna Marie Bungualan", "Arish Janae Beri"],
-  flowerGirls: ["Mikaela Angel Acibal", "Mera Feliz Cosico", "Ysabella Louise Gabat", "Kaela Elish Gallardo", "Cia Joie San Diego"],
-  escorts: ["Roshan Zett Serrano", "Yoshiro Kaibara", "Aehan"],
-  ringBearer: "Riyuki Somido",
-  bibleBearer: "Mike Angelo Acibal",
+  bridesmaids: ["Queency Khen Gulay", "Jaymee Figueroa", "Joanna Marie Bungualan", "Kirsten Chloe Bautista"],
+  flowerGirls: ["Michaela Angel Acibal", "Mera Feliz Cosico", "Ysabella Louise Gabat", "Kaela Elish Gallardo", "Cia Joie San Diego"],
+  escorts: ["Roshan Zett Serrano", "Harris Earl Bernardo", "Zeke Gaius Gallardo", "Yoshiro Kaibara", "Aehan James Lozano"],
+  ringBearer: "Mike Angelo Acibal",
+  bibleBearer: "Riyuki Somido",
   coinBearer: "Rosh Jibriel Serrano"
 };

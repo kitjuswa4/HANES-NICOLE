@@ -230,8 +230,8 @@
         '<ellipse cx="50" cy="62" rx="44" ry="56" fill="none" stroke="#452C1F" stroke-width="1.6"/>' +
         '<ellipse cx="50" cy="62" rx="39" ry="51" fill="none" stroke="#9E7B4F" stroke-width="0.85"/>' +
         '<g fill="#452C1F" font-size="44" text-anchor="middle" style="font-family:\'Bodoni Moda\',Georgia,serif">' +
-          '<text x="36" y="66">N</text>' +
-          '<text x="64" y="83">H</text>' +
+          '<text x="36" y="66">H</text>' +
+          '<text x="64" y="83">N</text>' +
         '</g>' +
       '</svg>' +
     '</g>';
@@ -281,4 +281,10 @@
   put('eFa', flapFrontSvg);
   put('eFb', flapBackSvg);
   put('eBack', backSvg);
+
+  /* ===== Gift guide icon: same lace envelope art (own clip ids so it works after the intro is hidden) ===== */
+  function gift(s){ return s.replace(/id="fc"/g,'id="gfc"').replace(/url\(#fc\)/g,'url(#gfc)'); }
+  put('gFront', gift(frontSvg));
+  put('gFlap',  '<clipPath id="gtc"><path d="' + td + '"/></clipPath>' + flapBackSvg.replace(/url\(#tc\)/g,'url(#gtc)').replace(/url\(#laceRelief\)/g,'url(#gSoft)'));
+  put('gBack',  backSvg);
 })();

@@ -355,3 +355,10 @@
   .e-back{background:none}
   .e-flap{height:67.06%}
   .intro.open .e-paper{transform:translateY(-54%)}
+.p-mono{display:block;width:calc(var(--w)*.12);height:auto;color:#452C1F;margin-bottom:calc(var(--w)*.025)}
+
+/* gift guide icon: lace envelope */
+.gift .env-ill{width:min(68%,270px);filter:none;animation:giftFloat 6s ease-in-out infinite}
+@keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.gift .env-ill{animation:none}}
+.gift .env-ill{width:min(74%,290px)}
