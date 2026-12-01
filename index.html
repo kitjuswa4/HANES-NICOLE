@@ -8,7 +8,7 @@
 <meta property="og:title" content="Nicole &amp; Hanes – Wedding Invitation">
 <meta property="og:description" content="You are invited! Tap to open our invitation.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#E6D8BD">
+<meta name="theme-color" content="#180E09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -23,39 +23,52 @@
 </defs>
 </svg>
 
-
-<!--
-  ===========================  HOW THIS FOLDER IS ORGANIZED  ===========================
-  index.html   the PAGE: every section of the invitation, in order (this file)
-  style.css    the LOOK: colors, fonts, spacing, animations
-  config.js    YOUR DETAILS: names, date, venues, map links, RSVP deadline, entourage
-  script.js    the BEHAVIOR: fills in text, QR codes, intro, countdown, RSVP form
-  assets/      the pictures: church sketch, Catalina logo, embossed flowers, favicon
-               (optional: photo.jpg for the couple, attire-*.png for outfit pictures)
-  Full guide: see WEDDING-SITE-GUIDE.md
-  ======================================================================================
--->
-
-
-
-
-<!-- =================== ENVELOPE INTRO =================== -->
+<!-- =================== STUDIO VELVET & LACE ENVELOPE INTRO =================== -->
 <div class="intro" id="intro">
   <div class="emb e-tl" aria-hidden="true"></div>
   <div class="emb e-br" aria-hidden="true"></div>
+
+  <svg class="flatlay-ribbon" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="silkRibbon" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#D9CBB6" stop-opacity="0.72"/>
+        <stop offset="35%" stop-color="#F6EFE2" stop-opacity="0.88"/>
+        <stop offset="68%" stop-color="#B9A68B" stop-opacity="0.62"/>
+        <stop offset="100%" stop-color="#EFE4D1" stop-opacity="0.78"/>
+      </linearGradient>
+      <filter id="ribbonShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="4" dy="14" stdDeviation="12" flood-color="#070301" flood-opacity="0.78"/>
+      </filter>
+    </defs>
+    <g filter="url(#ribbonShadow)">
+      <path d="M510,-30 C445,45 315,38 235,98 C155,158 188,265 128,358 C68,451 18,568 78,690 C122,780 95,895 168,1030 L212,1015 C145,888 172,775 124,678 C66,562 114,458 174,368 C236,274 206,174 276,122 C348,68 475,74 548,-18 Z" fill="url(#silkRibbon)"/>
+      <path d="M524,-24 C456,54 328,48 250,106" fill="none" stroke="#FFFDF8" stroke-width="1.2" stroke-opacity="0.65"/>
+      <path d="M128,358 C68,451 18,568 78,690" fill="none" stroke="#FFFDF8" stroke-width="1" stroke-opacity="0.45"/>
+    </g>
+  </svg>
+
   <div class="stage">
     <button class="envelope" id="envelope" type="button" aria-label="Tap to open the invitation">
-      <span class="e-back"><svg id="eBack" viewBox="0 0 480 300" preserveAspectRatio="none" aria-hidden="true"></svg></span>
+      <span class="e-back"><svg id="eBack" viewBox="0 0 480 340" preserveAspectRatio="none" aria-hidden="true"></svg></span>
       <span class="e-paper">
+        <svg class="p-sprig" viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M22 35V6"/>
+          <path d="M22 28c-5-1.5-9-5.5-10-11 5.5 0 9 4 10 11z"/>
+          <path d="M22 28c5-1.5 9-5.5 10-11-5.5 0-9 4-10 11z"/>
+          <path d="M22 20c-4.5-1.2-7.5-4.5-8.5-9 4.5 0 7.5 3.2 8.5 9z"/>
+          <path d="M22 20c4.5-1.2 7.5-4.5 8.5-9-4.5 0-7.5 3.2-8.5 9z"/>
+          <path d="M22 12c-2.8-1-4.2-3.5-4.2-6 2.8 0 4.2 2.2 4.2 6z"/>
+          <path d="M22 12c2.8-1 4.2-3.5 4.2-6-2.8 0-4.2 2.2-4.2 6z"/>
+        </svg>
         <span class="p-names"><span data-cfg="bride">Nicole</span> &amp; <span data-cfg="groom">Hanes</span></span>
         <span class="p-title">You are invited</span>
         <span class="p-rule"></span>
         <span class="p-date" id="introDate">01 . 10 . 27</span>
       </span>
-      <svg class="e-front" id="eFront" viewBox="0 0 480 300" aria-hidden="true"></svg>
-      <span class="e-flap" aria-hidden="true"><span class="f a"><svg id="eFa" viewBox="0 0 480 182"></svg></span><span class="f b"><svg id="eFb" viewBox="0 0 480 182"></svg></span></span>
+      <svg class="e-front" id="eFront" viewBox="0 0 480 340" aria-hidden="true"></svg>
+      <span class="e-flap" aria-hidden="true"><span class="f a"><svg id="eFa" viewBox="0 0 480 228"></svg></span><span class="f b"><svg id="eFb" viewBox="0 0 480 228"></svg></span></span>
     </button>
-    <p class="intro-hint"><span>Tap</span></p>
+    <p class="intro-hint"><span>Tap to open</span></p>
   </div>
 </div>
 
@@ -77,6 +90,17 @@
     <p class="eyebrow" data-cfg="cityUpper">SAN JOSE DEL MONTE, BULACAN</p>
   </section>
 
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
   <!-- THE INVITATION -->
   <section class="sec light" id="invite">
     <svg class="mono" viewBox="0 0 100 124" aria-hidden="true">
@@ -95,21 +119,37 @@
     <p class="where"><b>Reception</b><span data-cfg="receptionName">Catalina Events Place Rental</span></p>
   </section>
 
-  <!-- ENTOURAGE (edit the names in the ENTOURAGE list at the bottom of this file) -->
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ENTOURAGE -->
   <section class="sec dark ent" id="entourage">
     <p class="top"><span data-cfg="bride">Nicole</span> – <span data-cfg="groom">Hanes</span></p>
     <h2>Entourage</h2>
     <div id="entourageBody"></div>
   </section>
 
-  <!-- COUNTDOWN + PHOTO -->
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- COUNTDOWN -->
   <section class="sec light" id="countdownSec">
-    <div class="frame">
-      <div class="oval">
-        <img src="assets/photo.jpg" alt="Nicole and Hanes" onerror="this.remove()">
-        <div class="ph" aria-hidden="true">N &amp; H<small>ADD assets/photo.jpg</small></div>
-      </div>
-    </div>
     <p class="eyebrow">We’re getting married in…</p>
     <div class="cdwrap" id="countdown" aria-live="off">
       <div class="cd"><b id="cdD">00</b><span>Days</span></div><i>:</i>
@@ -168,6 +208,17 @@
     </div>
   </section>
 
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
   <!-- GIFT GUIDE -->
   <section class="sec dark gift" id="gift">
     <svg class="env-ill" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
@@ -186,7 +237,18 @@
     <p>Your generosity will help us build our future, and we are truly grateful for your love and support on this special day.</p>
   </section>
 
-  <!-- ATTIRE GUIDE (edit the wording and colors to match your wedding) -->
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- ATTIRE GUIDE -->
   <section class="sec light att" id="attire">
     <h2 class="display">Attire<br>guide</h2>
 
@@ -213,7 +275,18 @@
     <p>Thank you for dressing up with us and being part of our special day! 🤍</p>
   </section>
 
-  <!-- FAQs (the answers about plus ones, kids, photos and program time are samples. Edit to match your plans) -->
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- FAQs -->
   <section class="sec dark faq" id="faqs">
     <h2 class="display">FAQs</h2>
     <p class="sub">In case you’re wondering…</p>
@@ -252,6 +325,17 @@
     <h3>For additional questions, who would be the best person to contact?</h3>
     <p>If you have any questions, please feel free to reach out to us via Facebook Messenger.</p>
   </section>
+
+  <!-- Scalloped Lace Trim Divider -->
+  <div class="lace-sep" aria-hidden="true">
+    <svg viewBox="0 0 360 22" fill="none">
+      <path d="M0,11 H142 M218,11 H360" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.55"/>
+      <path d="M150,11 Q165,2 180,11 Q195,2 210,11 Q195,20 180,11 Q165,20 150,11 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="180" cy="11" r="2.6" fill="currentColor"/>
+      <circle cx="144" cy="11" r="1.5" fill="currentColor"/>
+      <circle cx="216" cy="11" r="1.5" fill="currentColor"/>
+    </svg>
+  </div>
 
   <!-- KINDLY RSVP -->
   <section class="sec light rsvp" id="rsvp">
