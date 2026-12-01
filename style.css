@@ -13,6 +13,7 @@
     --script:"Pinyon Script","Snell Roundhand",cursive;
     --emb:url("assets/emboss.png");
     --wm:url("assets/watermark.jpg");
+    /* Fine cotton rag paper fiber grain SVG texture */
     --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.27 0 0 0 0 0.17 0 0 0 0 0.12 0 0 0 0.065 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -46,6 +47,7 @@
   .intro.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
   .intro.gone{display:none}
 
+  /* Flowing raw-edge silk ribbon flatlay accent (inspired by invitation.jpg) */
   .flatlay-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
 
   .intro-hint{text-align:center;margin-top:26px;transition:opacity .4s ease}
@@ -57,8 +59,8 @@
   @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
   @supports not ((-webkit-background-clip:text) or (background-clip:text)){ .intro-hint span{color:#F5EBD8;background:none} }
 
-  /* ---- Fitted 3D Lace Envelope (Lapat & Smooth Open) ---- */
-  .stage{--w:min(86vw,430px,calc((100vh - 150px)/1.12));position:relative;width:var(--w);margin-top:calc(var(--w)*.34);
+  /* ---- 3D Sculpted Lace Envelope ---- */
+  .stage{--w:min(88vw,450px,calc((100vh - 140px)/1.02));position:relative;width:var(--w);margin-top:calc(var(--w)*.26);
          transition:opacity .65s ease,transform .75s ease}
   .intro.go .stage{opacity:0;transform:scale(1.04) translateY(-10px)}
   .envelope{position:relative;display:block;width:100%;aspect-ratio:480/340;perspective:1600px;perspective-origin:50% 0;
@@ -67,14 +69,14 @@
   @keyframes envIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
   .envelope:focus-visible{outline:3px solid var(--gold-lt);outline-offset:12px}
   .envelope>*{position:absolute;display:block}
-
-  .e-back{left:0;top:0;width:100%;height:100%;inset:0;z-index:1;background:none;border:0;box-shadow:none;
-          filter:drop-shadow(0 30px 38px rgba(0,0,0,.82)) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+  .e-back{inset:0;z-index:1;filter:drop-shadow(0 34px 42px rgba(0,0,0,.85)) drop-shadow(0 12px 18px rgba(0,0,0,.65))}
   .e-back svg{display:block;width:100%;height:100%;overflow:visible}
 
-  /* Inner Letter Card */
-  .e-paper{left:6.5%;top:26.5%;width:87%;height:68%;z-index:3;display:flex!important;flex-direction:column;align-items:center;
-           padding:calc(var(--w)*.048) calc(var(--w)*.05) 0;text-align:center;color:#452C1F;border-radius:3px;
+  /* Tactile Cotton Rag Card tucked inside the scalloped lace pocket */
+/* Inner Letter Card */
+/* Inner Letter Card */
+  .e-paper{left:7.5%;top:23.5%;width:85%;height:72.5%;z-index:3;display:flex!important;flex-direction:column;align-items:center;
+           padding:calc(var(--w)*.042) calc(var(--w)*.05) 0;text-align:center;color:#452C1F;border-radius:3px;
            background:
              var(--paper-grain),
              linear-gradient(168deg,#FCF8F0 0%,#F3EAD8 52%,#E5D6BC 100%);
@@ -87,30 +89,22 @@
   .e-paper::after{content:"";position:absolute;inset:6px;border:0.5px solid rgba(158,123,79,.38);pointer-events:none}
   .intro.open .e-paper{transform:translateY(-68%)}
 
-  .p-sprig{display:block;width:calc(var(--w)*.068);height:auto;color:#9E7B4F;margin-bottom:calc(var(--w)*.016);opacity:.9}
-  .p-names{display:block;font:400 calc(var(--w)*.078)/1.15 var(--script);color:#3A2218;
-           text-shadow:0 1px 0 rgba(255,255,255,.85);margin-bottom:calc(var(--w)*.014);white-space:nowrap}
-  .p-title{display:block;font:500 calc(var(--w)*.03)/1.25 var(--display);letter-spacing:.26em;text-transform:uppercase;color:#5A3D2B}
-  .p-rule{display:block;width:calc(var(--w)*.14);height:1px;background:linear-gradient(90deg,transparent,#9E7B4F,transparent);margin:calc(var(--w)*.018) 0}
-  .p-date{display:block;font:500 calc(var(--w)*.03) var(--body);letter-spacing:.34em;text-transform:uppercase;margin-right:-.34em;color:#452C1F}
+  .p-sprig{display:block;width:calc(var(--w)*.075);height:auto;color:#9E7B4F;margin-bottom:calc(var(--w)*.022);opacity:.9}
+  .p-names{display:block;font:400 calc(var(--w)*.084)/1.18 var(--script);color:#3A2218;
+           text-shadow:0 1px 0 rgba(255,255,255,.85);margin-bottom:calc(var(--w)*.02);white-space:nowrap}
+  .p-title{display:block;font:500 calc(var(--w)*.033)/1.3 var(--display);letter-spacing:.26em;text-transform:uppercase;color:#5A3D2B}
+  .p-rule{display:block;width:calc(var(--w)*.14);height:1px;background:linear-gradient(90deg,transparent,#9E7B4F,transparent);margin:calc(var(--w)*.024) 0}
+  .p-date{display:block;font:500 calc(var(--w)*.032) var(--body);letter-spacing:.34em;text-transform:uppercase;margin-right:-.34em;color:#452C1F}
 
-  /* Front Pocket */
-  .e-front{left:0;top:0;width:100%;height:100%;z-index:4;overflow:visible;
-           filter:drop-shadow(0 -2px 5px rgba(28,15,7,.26)) drop-shadow(0 6px 12px rgba(0,0,0,.36))}
-
-  /* Top Flap (Hinged at y=0, flips cleanly upward with V-tip pointing UP) */
+.e-front{left:0;top:0;width:100%;height:100%;z-index:4;overflow:visible;
+           filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
   .e-flap{left:0;top:0;width:100%;height:67.06%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d}
   .e-flap .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .e-flap .f.b{transform:rotateY(180deg)}
-  .e-flap .f svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 7px rgba(22,11,5,.34))}
-  .e-flap .f.b svg{filter:drop-shadow(0 -2px 6px rgba(22,11,5,.32))}
-  .intro.open .e-flap{animation:flapOpen .9s cubic-bezier(.45,.05,.25,1) forwards}
-  @keyframes flapOpen{
-    0%{transform:rotateX(0deg);z-index:5}
-    45%{z-index:5}
-    46%{z-index:2}
-    100%{transform:rotateX(180deg);z-index:2}
-  }
+  .e-flap .f svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(22,11,5,.48))}
+  .e-flap .f.b svg{filter:drop-shadow(0 -2px 5px rgba(22,11,5,.35))}
+  .intro.open .e-flap{animation:flapOpen .95s cubic-bezier(.45,.05,.25,1) forwards}
+  @keyframes flapOpen{0%{transform:rotateX(0);z-index:5}49%{z-index:5}50%{z-index:2}100%{transform:rotateX(180deg);z-index:2}}
   .intro.open .intro-hint{opacity:0}
 
   /* ================= MAIN INVITATION (PHYSICAL COTTON STATIONERY SUITE) ================= */
@@ -127,12 +121,15 @@
           0 0 0 1px rgba(255,248,234,.55),
           0 24px 80px rgba(0,0,0,.78),
           inset 0 0 70px rgba(145,116,78,.16)}
+  /* Layer 1: Calla lily embossed watermark */
   .page::before{content:"";position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,540px);z-index:0;pointer-events:none;
                 background:var(--wm) center top/100% auto repeat-y;mix-blend-mode:multiply;opacity:.40;filter:contrast(1.22)}
+  /* Layer 2: Cotton paper rag grain + fine double letterpress border frame */
   .page::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
                background:var(--paper-grain);opacity:.95;
                box-shadow:inset 0 0 0 10px transparent, inset 0 0 0 11px rgba(158,123,79,.26), inset 0 0 0 14px transparent, inset 0 0 0 14.5px rgba(69,44,31,.16)}
 
+  /* Delicate scalloped lace trim divider between stationery sections */
   .lace-sep{position:relative;z-index:1;width:100%;max-width:420px;margin:0 auto;padding:0 24px;color:var(--gold);opacity:.78}
   .lace-sep svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
 
@@ -140,6 +137,7 @@
   .light{background:transparent;color:var(--cream)}
   .dark{background:transparent;color:var(--cocoa)}
 
+  /* Letterpress debossed display typography */
   .display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98;
            font-size:clamp(2.9rem,14.5vw,4.5rem);
            text-shadow:0 1px 0 rgba(255,252,245,.85), 0 -1px 1px rgba(42,22,10,.22)}
@@ -148,6 +146,7 @@
   .lead{max-width:360px;margin:0 auto}
   .rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto}
 
+  /* Tactile Foil-Stamped & Letterpress Buttons */
   .btn{display:inline-block;
        background:linear-gradient(175deg,#523526 0%,#3E2519 55%,#2F1B11 100%);
        color:#F7EFE0;padding:15px 32px;min-height:50px;
@@ -208,21 +207,7 @@
   .ent .nm{font:400 .8rem/1.68 var(--body);letter-spacing:.05em;text-transform:uppercase}
   .ent .one{margin:0 auto}
 
-  /* ================= HEIRLOOM OVAL PORTRAIT & COUNTDOWN ================= */
-  .frame{position:relative;width:min(78%,320px);margin:0 auto 44px;padding:10px;border-radius:50%;
-         background:linear-gradient(155deg,#FAF3E4,#D4C19F);
-         box-shadow:
-           0 16px 34px -10px rgba(42,22,10,.38),
-           inset 0 1px 0 rgba(255,255,255,.92),
-           inset 0 0 0 1px rgba(158,123,79,.48)}
-  .oval{aspect-ratio:3/4;border-radius:50%;overflow:hidden;
-        background:linear-gradient(160deg,#E8DEC8,#D6C7A8);
-        border:2px solid #452C1F;
-        box-shadow:inset 0 4px 16px rgba(32,16,8,.28);
-        display:grid;place-items:center}
-  .oval img{width:100%;height:100%;object-fit:cover}
-  .oval .ph{font:400 3rem var(--display);color:var(--cocoa);text-align:center;line-height:1.2}
-  .oval .ph small{display:block;font:500 .75rem var(--body);letter-spacing:.2em}
+  /* ================= COUNTDOWN ================= */
   #countdownSec .eyebrow{font-size:.92rem;letter-spacing:.24em}
   .cdwrap{display:flex;justify-content:center;align-items:center;gap:10px;max-width:460px;margin:26px auto 0}
   .cd{flex:1;min-width:0;max-width:96px;padding:18px 8px;border-radius:14px;
@@ -233,7 +218,6 @@
         text-shadow:0 1px 0 rgba(255,252,245,.8)}
   .cd span{display:block;margin-top:6px;font:600 clamp(.64rem,2.3vw,.78rem) var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
   .cdwrap i{font:400 clamp(1.9rem,7.5vw,2.7rem)/1 var(--display);font-style:normal;opacity:.65;padding-bottom:16px}
-
   /* ================= LAYERED CARDSTOCK VENUES ================= */
   .vcard{position:relative;border:2px solid var(--cream);border-radius:16px;padding:30px 22px 32px;margin:28px 0 0;
          background:
@@ -270,10 +254,16 @@
   .att h3{font:600 1rem var(--body);letter-spacing:.16em;text-transform:uppercase;margin:46px 0 10px;
           text-shadow:0 1px 0 rgba(255,252,245,.85)}
   .att p{max-width:340px;margin:0 auto 8px;font-size:.98rem}
-
+  .figs{margin:22px auto 0;max-width:480px;
+        background:transparent;
+        border:0;
+        padding:6px 4px;
+        box-shadow:none}
+  .figs img{width:100%;mix-blend-mode:multiply;filter:contrast(1.04) brightness(1.03);border-radius:0}
   .figs img ~ svg{display:none}
   .figs svg{width:100%;height:auto;display:block}
 
+  /* 3D Domed Fabric/Pigment Swatch Discs */
   .sw{display:flex;justify-content:center;gap:14px;margin:20px 0 8px}
   .sw span{position:relative;width:28px;height:28px;border-radius:50%;
            box-shadow:
@@ -340,7 +330,7 @@
   .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
   .rv.in{opacity:1;transform:none}
 
- @media (max-width:380px){
+  @media (max-width:380px){
     .sec{padding:64px 20px}
     .cdwrap{gap:6px}
     .cd{padding:14px 4px}
@@ -358,3 +348,10 @@
     overflow-y: hidden;
     box-sizing: border-box;
   }
+
+  /* ===== 3D Sculpted Lace Envelope Proportions ===== */
+  .stage{--w:min(88vw,450px,calc((100vh - 140px)/1.02));margin-top:calc(var(--w)*.26)}
+  .envelope{aspect-ratio:480/340;perspective:1600px}
+  .e-back{background:none}
+  .e-flap{height:67.06%}
+  .intro.open .e-paper{transform:translateY(-54%)}
