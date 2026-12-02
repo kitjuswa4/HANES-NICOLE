@@ -194,7 +194,7 @@
   .when{font:600 .92rem/1.8 var(--body);letter-spacing:.14em;text-transform:uppercase;text-wrap:balance}
   .when small{display:block;font:500 .88rem var(--body);letter-spacing:.14em;margin-top:2px}
   .where{margin-top:26px;font:500 .86rem/1.7 var(--body);letter-spacing:.14em;text-transform:uppercase}
-  .where b{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px;color:#2E180E}
+  .where b{display:block;font-weight:600;font-size:.92rem;margin-bottom:2px;color:#2E180E}
 
   
   /* ================= ENTOURAGE ================= */
@@ -203,7 +203,7 @@
   .ent h2{font:400 clamp(2.6rem,12vw,3.6rem)/1 var(--display);text-transform:uppercase;margin:6px 0 24px;
           text-shadow:0 1px 0 rgba(255,252,245,.85), 0 -1px 1px rgba(42,22,10,.2)}
   .ent .cap{font:italic 400 .82rem/1.45 var(--body);color:#6E4F3A;margin:24px 0 8px}
-  .ent .hd{font:600 .84rem var(--body);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 6px;color:#2E180E}
+  .ent .hd{font:600 .84rem var(--body);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 4px;color:#2E180E}
   .ent .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
   .ent .cols .hd{white-space:nowrap;font-size:clamp(.72rem,3.4vw,.84rem);letter-spacing:.05em}
   .ent .cols .nm{font-size:clamp(.68rem,3.1vw,.8rem);letter-spacing:.03em}

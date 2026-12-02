@@ -91,7 +91,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
       `<div><div class="hd">${hl}</div><div class="cap" style="margin:0 0 6px">${cl}</div>${names(l)}</div>` +
       `<div><div class="hd">${hr}</div><div class="cap" style="margin:0 0 6px">${cr}</div>${names(r)}</div>` +
     `</div>`;
-  const one = (h, cap, list) => `<div class="one"><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 4px">${cap}</div>` : ""}${names(list)}</div>`;
+  const one = (h, cap, list) => `<div class="one"><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 3px">${cap}</div>` : ""}${names(list)}</div>`;
   const pairs = E.principal.map(p => `<div class="nm">${esc(p[0])}</div>`).join("");
   const pairsR = E.principal.map(p => `<div class="nm">${esc(p[1])}</div>`).join("");
 
