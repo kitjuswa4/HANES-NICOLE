@@ -197,17 +197,18 @@
   .where b{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px;color:#2E180E}
 
   /* ================= ENTOURAGE ================= */
-  .ent{padding:70px 24px}
+  /* ================= ENTOURAGE ================= */
+  .ent{padding:70px 16px}
   .ent .top{letter-spacing:.22em;font:500 .85rem var(--body);text-transform:uppercase}
   .ent h2{font:400 clamp(2.6rem,12vw,3.6rem)/1 var(--display);text-transform:uppercase;margin:6px 0 24px;
           text-shadow:0 1px 0 rgba(255,252,245,.85), 0 -1px 1px rgba(42,22,10,.2)}
   .ent .cap{font:italic 400 .82rem/1.45 var(--body);color:#6E4F3A;margin:24px 0 8px}
   .ent .hd{font:600 .84rem var(--body);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 6px;color:#2E180E}
-  .ent .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(8px,2.5vw,14px)}
-  .ent .cols .hd{white-space:nowrap;font-size:clamp(.56rem,2.75vw,.84rem);letter-spacing:clamp(.05em,.25vw,.14em)}
+  .ent .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+  .ent .cols .hd{white-space:nowrap;font-size:clamp(.72rem,3.4vw,.84rem);letter-spacing:.05em}
   .ent .nm{font:400 .8rem/1.68 var(--body);letter-spacing:.05em;text-transform:uppercase}
   .ent .one{margin:0 auto}
-
+  
   /* ================= COUNTDOWN ================= */
   #countdownSec .eyebrow{font-size:.92rem;letter-spacing:.24em}
   .cdwrap{display:flex;justify-content:center;align-items:center;gap:10px;max-width:460px;margin:26px auto 0}
