@@ -48,6 +48,64 @@
   </div>
 </div>
 
+<!-- =================== BUTTERFLY TRANSITION OVERLAY =================== -->
+<div class="butterfly-layer" id="butterflyLayer" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <!-- Wing color palettes matching your stationery -->
+      <linearGradient id="bfWingIvory" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFDF8"/>
+        <stop offset="55%" stop-color="#F5E9D2"/>
+        <stop offset="100%" stop-color="#D9C19A"/>
+      </linearGradient>
+      <linearGradient id="bfWingChamp" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FAF0DC"/>
+        <stop offset="50%" stop-color="#E6CFA9"/>
+        <stop offset="100%" stop-color="#B89365"/>
+      </linearGradient>
+      <linearGradient id="bfWingBronze" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E7CFAD"/>
+        <stop offset="55%" stop-color="#C49E74"/>
+        <stop offset="100%" stop-color="#8A6142"/>
+      </linearGradient>
+
+      <!-- Reusable left half of butterfly wings (mirrored for right half) -->
+      <g id="bfHalfWing">
+        <!-- Upper forewing -->
+        <path d="M50,39 C39,22 20,10 9,16 C3,20 5,33 13,42 C22,50 37,49 50,46 Z" stroke-width="1.1"/>
+        <!-- Lower hindwing -->
+        <path d="M50,46 C36,48 16,51 13,62 C11,70 19,77 28,74 C36,71 44,62 50,56 Z" stroke-width="1.1"/>
+        <!-- Delicate filigree lace veins -->
+        <path d="M47,41 C35,30 22,22 13,21 M46,43 C33,37 21,34 15,35 M46,49 C34,53 22,58 18,64 M47,52 C38,59 31,66 28,70"
+              fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55" stroke-linecap="round"/>
+        <!-- Picot lace edge dots -->
+        <circle cx="12" cy="19" r="1.2" fill="#FFFDF8" fill-opacity="0.85"/>
+        <circle cx="9" cy="25" r="1.1" fill="#FFFDF8" fill-opacity="0.8"/>
+        <circle cx="11" cy="32" r="1.1" fill="#FFFDF8" fill-opacity="0.8"/>
+        <circle cx="16" cy="64" r="1.1" fill="#FFFDF8" fill-opacity="0.75"/>
+      </g>
+
+      <!-- Complete butterfly symbol with independent flapping wings -->
+      <symbol id="butterflyArt" viewBox="0 0 100 90" overflow="visible">
+        <g class="bf-wing bf-wing-l">
+          <use href="#bfHalfWing"/>
+        </g>
+        <g class="bf-wing bf-wing-r" transform="translate(100,0) scale(-1,1)">
+          <use href="#bfHalfWing"/>
+        </g>
+        <!-- Slender body & antennae -->
+        <path d="M49,33 Q50,30 51,33 L51.4,57 Q50,62 48.6,57 Z" fill="#3A2218"/>
+        <path d="M49.2,32 C47,24 44,19 41,17 M50.8,32 C53,24 56,19 59,17"
+              fill="none" stroke="#3A2218" stroke-width="0.9" stroke-linecap="round"/>
+        <circle cx="41" cy="17" r="1.1" fill="#C9A875"/>
+        <circle cx="59" cy="17" r="1.1" fill="#C9A875"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="bf-veil" id="bfVeil"></div>
+  <div class="bf-swarm" id="bfSwarm"></div>
+</div>
+
 <!-- =================== INVITATION =================== -->
 <main id="invitation" tabindex="-1">
 <div class="page">
