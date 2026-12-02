@@ -201,24 +201,96 @@ function mapUrl(v){
 });
 
 /* ==========================================================
-   3b) SCRIPTS: intro (tap to open), butterfly swarm & countdown
+   3b) SCRIPTS: intro (closed perch -> open card perch -> swarm reveal) & countdown
    ========================================================== */
-const intro   = document.getElementById("intro");
-const env     = document.getElementById("envelope");
-const main    = document.getElementById("invitation");
-const bfLayer = document.getElementById("butterflyLayer");
-const bfSwarm = document.getElementById("bfSwarm");
+const intro    = document.getElementById("intro");
+const env      = document.getElementById("envelope");
+const main     = document.getElementById("invitation");
+const envPerch = document.getElementById("envPerch");
+const bfLayer  = document.getElementById("butterflyLayer");
+const bfSwarm  = document.getElementById("bfSwarm");
 
-const BF_STYLES = [
-  { fill: "url(#bfWingIvory)",  stroke: "#9E7B4F", vein: "#7A5A3A" },
-  { fill: "url(#bfWingChamp)",  stroke: "#8A5B3E", vein: "#6C4832" },
-  { fill: "url(#bfWingBronze)", stroke: "#5A3D2B", vein: "#3A2218" }
+/* Bilang ng segundo pagkatapos i-tap ang envelope bago dumagsa ang butterfly swarm papunta sa invitation */
+const OPEN_HOLD_SECONDS = 5.2;
+
+/* Batch 1: Mga paru-parong nakadapo habang NAKASARADO pa ang envelope */
+const CLOSED_SPOTS = [
+  { x: 16, y: 24, size: 54, rot: -24, palette: 0, lx: -140, ly: -110, ox: -220, oy: -260 },
+  { x: 34, y: 15, size: 48, rot:  16, palette: 1, lx:  -80, ly: -140, ox: -140, oy: -310 },
+  { x: 67, y: 17, size: 52, rot: -18, palette: 2, lx:   90, ly: -135, ox:  160, oy: -290 },
+  { x: 85, y: 27, size: 56, rot:  28, palette: 3, lx:  145, ly:  -95, ox:  240, oy: -240 },
+  { x: 39, y: 50, size: 50, rot: -30, palette: 1, lx: -110, ly:  -60, ox: -190, oy: -220 },
+  { x: 61, y: 62, size: 62, rot:  22, palette: 0, lx:  120, ly:  -50, ox:  210, oy: -200 },
+  { x: 20, y: 58, size: 60, rot:  18, palette: 2, lx: -150, ly:   40, ox: -250, oy: -170 },
+  { x: 80, y: 56, size: 58, rot: -26, palette: 3, lx:  150, ly:   35, ox:  250, oy: -180 },
+  { x: 15, y: 83, size: 52, rot: -14, palette: 0, lx: -140, ly:   95, ox: -230, oy: -140 },
+  { x: 85, y: 81, size: 54, rot:  15, palette: 1, lx:  145, ly:   90, ox:  240, oy: -150 }
 ];
 
-function createButterflyEl(cfg){
+/* Batch 2: Mga paru-parong dadapo kapag NAKABUKAS na ang envelope at nakataas na ang card */
+const OPEN_SPOTS = [
+  { x: 27, y: -38, size: 54, rot: -24, palette: 0, lx: -120, ly: -110, ox: -210, oy: -250 },
+  { x: 74, y: -36, size: 56, rot:  22, palette: 3, lx:  120, ly: -110, ox:  210, oy: -250 },
+  { x: 11, y: -14, size: 64, rot: -28, palette: 2, lx: -150, ly:  -60, ox: -240, oy: -220 },
+  { x: 89, y: -13, size: 62, rot:  26, palette: 1, lx:  150, ly:  -60, ox:  240, oy: -220 },
+  { x: 11, y:  16, size: 56, rot:  20, palette: 0, lx: -155, ly:   20, ox: -250, oy: -190 },
+  { x: 89, y:  18, size: 58, rot: -22, palette: 2, lx:  155, ly:   25, ox:  250, oy: -190 },
+  { x: 21, y:  53, size: 68, rot:  24, palette: 1, lx: -135, ly:   80, ox: -220, oy: -170 },
+  { x: 79, y:  54, size: 66, rot: -24, palette: 0, lx:  135, ly:   80, ox:  220, oy: -170 }
+];
+
+function spawnPerchedBatch(spots, groupName, baseDelay){
+  if (!envPerch || !intro || location.hash) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  spots.forEach((spot, i) => {
+    const b = document.createElement("div");
+    b.className = "p-bfly";
+    b.dataset.group = groupName;
+    const artId = "#bfArt" + (spot.palette % 4);
+    const landDelay = baseDelay + i * 0.08;
+
+    b.style.setProperty("--px", spot.x + "%");
+    b.style.setProperty("--py", spot.y + "%");
+    b.style.setProperty("--sz", spot.size + "px");
+    b.style.setProperty("--pr", spot.rot + "deg");
+    b.style.setProperty("--lx", spot.lx + "px");
+    b.style.setProperty("--ly", spot.ly + "px");
+    b.style.setProperty("--lr", (spot.rot - 25) + "deg");
+    b.style.setProperty("--ox", spot.ox + "px");
+    b.style.setProperty("--oy", spot.oy + "px");
+    b.style.setProperty("--or", (spot.ox > 0 ? 32 : -32) + "deg");
+    b.style.setProperty("--land-delay", landDelay + "s");
+    b.style.setProperty("--rest-flap", (1.35 + (i % 4) * 0.24) + "s");
+    b.style.setProperty("--flap-delay", -(i * 0.22) + "s");
+    b.innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true"><use href="${artId}"/></svg>`;
+
+    envPerch.appendChild(b);
+
+    setTimeout(() => {
+      if (!b.classList.contains("scatter")) b.classList.add("resting");
+    }, (landDelay + 1.05) * 1000);
+  });
+}
+
+function scatterPerchedButterflies(groupName){
+  if (!envPerch) return;
+  const selector = groupName ? `.p-bfly[data-group="${groupName}"]` : ".p-bfly";
+  const list = envPerch.querySelectorAll(selector);
+  list.forEach((b, i) => {
+    b.classList.remove("resting");
+    b.style.setProperty("--scat-delay", (i * 0.025) + "s");
+    b.style.setProperty("--scat-dur", (1.2 + (i % 4) * 0.12) + "s");
+    void b.offsetWidth;
+    b.classList.add("scatter");
+  });
+}
+
+function createSwarmButterflyEl(cfg){
   const el = document.createElement("div");
-  el.className = "bfly" + (cfg.herald ? " herald" : "");
-  const st = BF_STYLES[cfg.palette % BF_STYLES.length];
+  el.className = "bfly";
+  const artId = "#bfArt" + (cfg.palette % 4);
   el.style.setProperty("--sz", cfg.size + "px");
   el.style.setProperty("--dur", cfg.dur + "s");
   el.style.setProperty("--delay", cfg.delay + "s");
@@ -227,55 +299,25 @@ function createButterflyEl(cfg){
   el.style.setProperty("--sx", cfg.sx);
   el.style.setProperty("--sy", cfg.sy);
   el.style.setProperty("--sr", cfg.sr + "deg");
-  if (!cfg.herald){
-    el.style.setProperty("--mx", cfg.mx);
-    el.style.setProperty("--my", cfg.my);
-    el.style.setProperty("--mr", cfg.mr + "deg");
-    el.style.setProperty("--hx", cfg.hx + "px");
-    el.style.setProperty("--hy", cfg.hy + "px");
-  }
+  el.style.setProperty("--mx", cfg.mx);
+  el.style.setProperty("--my", cfg.my);
+  el.style.setProperty("--mr", cfg.mr + "deg");
+  el.style.setProperty("--hx", cfg.hx + "px");
+  el.style.setProperty("--hy", cfg.hy + "px");
   el.style.setProperty("--ex", cfg.ex);
   el.style.setProperty("--ey", cfg.ey);
   el.style.setProperty("--er", cfg.er + "deg");
-  el.style.color = st.vein;
-  el.innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true"><use href="#butterflyArt" fill="${st.fill}" stroke="${st.stroke}"/></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true"><use href="${artId}"/></svg>`;
   return el;
 }
 
-/* Small preview butterflies fluttering out when the envelope first opens */
-function spawnHeraldButterflies(){
-  if (!bfLayer || !bfSwarm) return;
-  bfLayer.classList.add("active");
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 6; i++){
-    const spread = (i - 2.5) * 14;
-    frag.appendChild(createButterflyEl({
-      herald: true,
-      palette: i,
-      size: 28 + (i % 3) * 8,
-      dur: 2.3,
-      delay: 0.65 + i * 0.14,
-      flap: 0.22 + (i % 3) * 0.04,
-      flapDelay: -(i * 0.07),
-      sx: (46 + (i - 2.5) * 3) + "vw",
-      sy: "48vh",
-      sr: spread * 0.6,
-      ex: (50 + spread * 2.2) + "vw",
-      ey: (-12 - (i % 3) * 6) + "vh",
-      er: spread * 1.4
-    }));
-  }
-  bfSwarm.appendChild(frag);
-}
-
-/* Full screen-covering butterfly swarm that bridges into the invitation */
 function launchButterflyTransition(){
   if (!bfLayer || !bfSwarm) return;
   bfSwarm.innerHTML = "";
   bfLayer.classList.add("active", "swirl");
 
   const frag = document.createDocumentFragment();
-  const cols = 7, rows = 6; // 42 grid-distributed butterflies to blanket every corner of the viewport
+  const cols = 7, rows = 6;
   let idx = 0;
 
   for (let r = 0; r < rows; r++){
@@ -286,21 +328,18 @@ function launchButterflyTransition(){
       const mx = (c / (cols - 1)) * 104 - 2 + jitterX;
       const my = (r / (rows - 1)) * 104 - 2 + jitterY;
 
-      // Half emerge from the center envelope; half sweep in from bottom & side edges
       const fromCenter = idx % 2 === 0;
       const sx = fromCenter ? (44 + ((idx * 19) % 14)) : (mx < 50 ? -15 - (idx % 12) : 115 + (idx % 12));
       const sy = fromCenter ? (46 + ((idx * 23) % 14)) : (108 + (idx % 18));
 
-      // All disperse upward and outward off-screen after the reveal
       const ex = mx + (mx < 50 ? -24 - (idx % 20) : 24 + (idx % 20));
       const ey = -22 - ((idx * 11) % 28);
 
-      frag.appendChild(createButterflyEl({
-        herald: false,
+      frag.appendChild(createSwarmButterflyEl({
         palette: idx,
-        size: 56 + ((idx * 17) % 44),          // 56px to 100px wingspans for full coverage
+        size: 76 + ((idx * 19) % 52),
         dur: 2.35 + ((idx * 7) % 5) * 0.08,
-        delay: ((idx * 13) % 18) * 0.018,      // staggered wave (0s to ~0.31s)
+        delay: ((idx * 13) % 18) * 0.018,
         flap: 0.22 + (idx % 5) * 0.035,
         flapDelay: -(idx * 0.05),
         sx: sx + "vw",
@@ -318,14 +357,12 @@ function launchButterflyTransition(){
     }
   }
 
-  // 14 extra foreground hero butterflies for depth and lushness
   for (let k = 0; k < 14; k++){
     const mx = 10 + ((k * 29) % 82);
     const my = 12 + ((k * 37) % 76);
-    frag.appendChild(createButterflyEl({
-      herald: false,
+    frag.appendChild(createSwarmButterflyEl({
       palette: k + 1,
-      size: 86 + (k % 4) * 16,
+      size: 108 + (k % 4) * 18,
       dur: 2.5,
       delay: 0.06 + (k % 7) * 0.03,
       flap: 0.26 + (k % 3) * 0.04,
@@ -361,10 +398,11 @@ function revealInvitation(){
   document.body.classList.remove("locked");
   window.scrollTo(0, 0);
 }
-let autoT = null, openedAt = 0;
+let autoT = null, openPerchT = null, openedAt = 0;
 function proceed(){
   if (intro.classList.contains("go")) return;
   clearTimeout(autoT);
+  clearTimeout(openPerchT);
   intro.classList.add("go");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce){
@@ -373,14 +411,14 @@ function proceed(){
     main.focus({ preventScroll: true });
     return;
   }
+  scatterPerchedButterflies("open");
   launchButterflyTransition();
-  // Swap to the main invitation right when the butterfly swarm covers the screen
   setTimeout(revealInvitation, 1050);
-  // Clean up overlays once all butterflies have flown away
   setTimeout(() => {
     intro.classList.add("gone");
-    if (bfLayer){ bfLayer.classList.remove("active", "swirl"); }
-    if (bfSwarm){ bfSwarm.innerHTML = ""; }
+    if (envPerch) envPerch.innerHTML = "";
+    if (bfLayer) bfLayer.classList.remove("active", "swirl");
+    if (bfSwarm) bfSwarm.innerHTML = "";
     main.focus({ preventScroll: true });
   }, 2800);
 }
@@ -388,16 +426,22 @@ function openInvite(){
   if (intro.classList.contains("go")) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) return proceed();
-  if (!intro.classList.contains("open")){       // 1st tap: flap opens, paper slides up, herald butterflies flutter out
+  if (!intro.classList.contains("open")){
+    scatterPerchedButterflies("closed");
     intro.classList.add("open");
     openedAt = Date.now();
-    spawnHeraldButterflies();
-    autoT = setTimeout(proceed, 4200);          // then the butterfly swarm covers the screen into the invitation
+    openPerchT = setTimeout(() => {
+      if (!intro.classList.contains("go")) spawnPerchedBatch(OPEN_SPOTS, "open", 0);
+    }, 1450);
+    autoT = setTimeout(proceed, OPEN_HOLD_SECONDS * 1000);
     return;
   }
-  if (Date.now() - openedAt > 1800) proceed();  // tap again after paper rises to trigger the swarm immediately
+  if (Date.now() - openedAt > 2600) proceed();
 }
-if (intro) intro.addEventListener("click", openInvite);
+if (intro){
+  spawnPerchedBatch(CLOSED_SPOTS, "closed", 0.35);
+  intro.addEventListener("click", openInvite);
+}
 setupReveal();
 if (!intro){ main.classList.add("show"); document.body.classList.remove("locked"); }
 if (location.hash && intro){
