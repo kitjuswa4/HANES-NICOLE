@@ -201,127 +201,11 @@ function mapUrl(v){
 });
 
 /* ==========================================================
-   3b) SCRIPTS: intro (perched butterflies -> pull-up reveal) & countdown
+   3b) SCRIPTS: intro (tap to open) and countdown
    ========================================================== */
-const intro    = document.getElementById("intro");
-const env      = document.getElementById("envelope");
-const main     = document.getElementById("invitation");
-const envPerch = document.getElementById("envPerch");
-
-/* Ilang segundo pagka-tap bago hatakin ng mga paru-paro ang envelope pataas */
-const OPEN_HOLD_SECONDS = 4.6;
-
-/* 4 na kulay na tugma sa motif (Gold, Caramel, Cocoa, Ivory) - direktang SVG paths para buo ang kulay */
-const BF_PALETTES = [
-  { fill: "url(#gradGold)",    stroke: "#3A2218", vein: "#5A391E", tip: "#FFF7DF" },
-  { fill: "url(#gradCaramel)", stroke: "#351C0F", vein: "#FFF4DC", tip: "#F8E1C2" },
-  { fill: "url(#gradCocoa)",   stroke: "#C9A875", vein: "#F6E3BC", tip: "#FFFDF8" },
-  { fill: "url(#gradIvory)",   stroke: "#452C1F", vein: "#8A6138", tip: "#9E7B4F" }
-];
-
-function buildButterflySvg(paletteIdx){
-  const p = BF_PALETTES[paletteIdx % BF_PALETTES.length];
-  const half =
-    `<path d="M50,39 C38,20 18,8 7,15 C1,20 4,34 13,43 C22,51 37,49 50,46 Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.6"/>` +
-    `<path d="M50,46 C35,48 15,51 12,63 C10,72 19,79 29,75 C37,72 44,62 50,56 Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.6"/>` +
-    `<path d="M47,41 C35,29 21,21 12,20 M46,43 C33,37 20,34 14,35 M46,49 C34,53 21,59 17,65 M47,52 C38,60 31,67 28,71" fill="none" stroke="${p.vein}" stroke-width="0.95" stroke-opacity="0.75" stroke-linecap="round"/>` +
-    `<circle cx="11" cy="19" r="1.4" fill="#FFFDF8"/><circle cx="8" cy="25" r="1.3" fill="#FFFDF8"/><circle cx="10" cy="32" r="1.3" fill="#FFFDF8"/><circle cx="15" cy="65" r="1.3" fill="#FFFDF8"/>`;
-
-  return `<svg viewBox="0 0 100 90" overflow="visible" aria-hidden="true">` +
-    `<g class="bf-wing bf-wing-l">${half}</g>` +
-    `<g class="bf-wing bf-wing-r" transform="translate(100,0) scale(-1,1)">${half}</g>` +
-    `<path d="M48.8,32 Q50,29 51.2,32 L51.6,58 Q50,63 48.4,58 Z" fill="#2E190E"/>` +
-    `<path d="M49,31 C47,23 44,18 40,16 M51,31 C53,23 56,18 60,16" fill="none" stroke="${p.stroke}" stroke-width="1.1" stroke-linecap="round"/>` +
-    `<circle cx="40" cy="16" r="1.3" fill="${p.tip}"/><circle cx="60" cy="16" r="1.3" fill="${p.tip}"/>` +
-  `</svg>`;
-}
-
-/* Batch 1: Mga nakadapo habang nakasarado pa ang envelope */
-const CLOSED_SPOTS = [
-  { x: 16, y: 24, size: 54, rot: -24, palette: 0, lx: -140, ly: -110, ox: -220, oy: -260 },
-  { x: 34, y: 15, size: 48, rot:  16, palette: 1, lx:  -80, ly: -140, ox: -140, oy: -310 },
-  { x: 67, y: 17, size: 52, rot: -18, palette: 2, lx:   90, ly: -135, ox:  160, oy: -290 },
-  { x: 85, y: 27, size: 56, rot:  28, palette: 3, lx:  145, ly:  -95, ox:  240, oy: -240 },
-  { x: 39, y: 50, size: 50, rot: -30, palette: 1, lx: -110, ly:  -60, ox: -190, oy: -220 },
-  { x: 61, y: 62, size: 62, rot:  22, palette: 0, lx:  120, ly:  -50, ox:  210, oy: -200 },
-  { x: 20, y: 58, size: 60, rot:  18, palette: 2, lx: -150, ly:   40, ox: -250, oy: -170 },
-  { x: 80, y: 56, size: 58, rot: -26, palette: 3, lx:  150, ly:   35, ox:  250, oy: -180 },
-  { x: 15, y: 83, size: 52, rot: -14, palette: 0, lx: -140, ly:   95, ox: -230, oy: -140 },
-  { x: 85, y: 81, size: 54, rot:  15, palette: 1, lx:  145, ly:   90, ox:  240, oy: -150 }
-];
-
-/* Batch 2: Mga dadapo sa nakabukas na envelope & card, at siyang hahatak nito pataas */
-const OPEN_SPOTS = [
-  { x: 50, y: -64, size: 68, rot:   0, pullRot:  0, palette: 0, lx:    0, ly: -130 }, // Pinakatuktok ng flap arch
-  { x: 27, y: -42, size: 58, rot: -18, pullRot: -6, palette: 1, lx: -120, ly: -110 }, // Kaliwang arko ng flap
-  { x: 73, y: -42, size: 58, rot:  18, pullRot:  6, palette: 3, lx:  120, ly: -110 }, // Kanang arko ng flap
-  { x: 11, y: -15, size: 64, rot: -22, pullRot: -8, palette: 2, lx: -150, ly:  -60 }, // Top-left corner ng card
-  { x: 89, y: -15, size: 64, rot:  22, pullRot:  8, palette: 0, lx:  150, ly:  -60 }, // Top-right corner ng card
-  { x:  9, y:  16, size: 56, rot:  16, pullRot: -5, palette: 3, lx: -155, ly:   20 }, // Mid-left edge ng card
-  { x: 91, y:  16, size: 56, rot: -16, pullRot:  5, palette: 1, lx:  155, ly:   20 }, // Mid-right edge ng card
-  { x: 22, y:  53, size: 66, rot:  14, pullRot: -4, palette: 0, lx: -135, ly:   80 }, // Left lace flower
-  { x: 78, y:  53, size: 66, rot: -14, pullRot:  4, palette: 2, lx:  135, ly:   80 }  // Right lace flower
-];
-
-function spawnPerchedBatch(spots, groupName, baseDelay){
-  if (!envPerch || !intro || location.hash) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
-
-  spots.forEach((spot, i) => {
-    const b = document.createElement("div");
-    b.className = "p-bfly";
-    b.dataset.group = groupName;
-    const landDelay = baseDelay + i * 0.08;
-
-    b.style.setProperty("--px", spot.x + "%");
-    b.style.setProperty("--py", spot.y + "%");
-    b.style.setProperty("--sz", spot.size + "px");
-    b.style.setProperty("--pr", spot.rot + "deg");
-    b.style.setProperty("--pull-rot", (spot.pullRot || 0) + "deg");
-    b.style.setProperty("--lx", spot.lx + "px");
-    b.style.setProperty("--ly", spot.ly + "px");
-    b.style.setProperty("--lr", (spot.rot - 25) + "deg");
-    if (spot.ox != null){
-      b.style.setProperty("--ox", spot.ox + "px");
-      b.style.setProperty("--oy", spot.oy + "px");
-      b.style.setProperty("--or", (spot.ox > 0 ? 32 : -32) + "deg");
-    }
-    b.style.setProperty("--land-delay", landDelay + "s");
-    b.style.setProperty("--rest-flap", (1.35 + (i % 4) * 0.24) + "s");
-    b.style.setProperty("--flap-delay", -(i * 0.22) + "s");
-    b.innerHTML = buildButterflySvg(spot.palette);
-
-    envPerch.appendChild(b);
-
-    setTimeout(() => {
-      if (!b.classList.contains("scatter") && !b.classList.contains("pulling")){
-        b.classList.add("resting");
-      }
-    }, (landDelay + 1.05) * 1000);
-  });
-}
-
-function scatterPerchedButterflies(groupName){
-  if (!envPerch) return;
-  const selector = groupName ? `.p-bfly[data-group="${groupName}"]` : ".p-bfly";
-  envPerch.querySelectorAll(selector).forEach((b, i) => {
-    b.classList.remove("resting");
-    b.style.setProperty("--scat-delay", (i * 0.025) + "s");
-    b.style.setProperty("--scat-dur", (1.2 + (i % 4) * 0.12) + "s");
-    void b.offsetWidth;
-    b.classList.add("scatter");
-  });
-}
-
-/* Simulan ng mga paru-paro ang pagpagaspas nang mabilis para hatakin ang envelope pataas */
-function startButterflyLift(){
-  if (!envPerch) return;
-  envPerch.querySelectorAll('.p-bfly[data-group="open"]').forEach(b => {
-    b.classList.remove("resting");
-    b.classList.add("pulling");
-  });
-}
+const intro = document.getElementById("intro");
+const env   = document.getElementById("envelope");
+const main  = document.getElementById("invitation");
 
 function setupReveal(){
   if (!("IntersectionObserver" in window)) return;
@@ -331,65 +215,37 @@ function setupReveal(){
   }, { threshold: 0.08 });
   items.forEach(el => { el.classList.add("rv"); io.observe(el); });
 }
-
-let autoT = null, openPerchT = null, openedAt = 0;
+function revealInvitation(){
+  intro.classList.add("leaving");
+  main.classList.add("show");
+  document.body.classList.remove("locked");
+  window.scrollTo(0, 0);
+}
+let autoT = null, openedAt = 0;
 function proceed(){
   if (intro.classList.contains("go")) return;
   clearTimeout(autoT);
-  clearTimeout(openPerchT);
-  intro.classList.add("go");
-
+  intro.classList.add("go");                    // envelope fades away
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce){
-    intro.classList.add("gone");
-    main.classList.add("show");
-    document.body.classList.remove("locked");
-    main.focus({ preventScroll: true });
-    return;
-  }
-
-  // 1. Mabilis na pagpagaspas ng mga paru-paro habang hinahatak ang envelope pataas
-  startButterflyLift();
-  window.scrollTo(0, 0);
-
-  // 2. Sabay na aangat ang envelope + velvet curtain habang sumusunod ang mismong invitation mula sa ilalim
-  intro.classList.add("pull-up");
-  main.classList.add("show", "rising");
-
-  // 3. Linisin ang intro overlay kapag nakaakyat na nang tuluyan ang envelope
-  setTimeout(() => {
-    intro.classList.add("gone");
-    if (envPerch) envPerch.innerHTML = "";
-    main.classList.remove("rising");
-    document.body.classList.remove("locked");
-    main.focus({ preventScroll: true });
-  }, 1900);
+  const t = reduce ? [0, 0] : [550, 1600];
+  setTimeout(revealInvitation, t[0]);           // fade into the invitation
+  setTimeout(() => { intro.classList.add("gone"); main.focus({ preventScroll: true }); }, t[1]);
 }
-
 function openInvite(){
   if (intro.classList.contains("go")) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) return proceed();
-  if (!intro.classList.contains("open")){
-    scatterPerchedButterflies("closed");
-    intro.classList.add("open");
-    openedAt = Date.now();
-    openPerchT = setTimeout(() => {
-      if (!intro.classList.contains("go")) spawnPerchedBatch(OPEN_SPOTS, "open", 0);
-    }, 1450);
-    autoT = setTimeout(proceed, OPEN_HOLD_SECONDS * 1000);
+  if (!intro.classList.contains("open")){       // 1st tap: the flap opens and the paper slides up
+    intro.classList.add("open"); openedAt = Date.now();
+    autoT = setTimeout(proceed, 4200);          // then the invitation appears by itself
     return;
   }
-  if (Date.now() - openedAt > 2300) proceed();
+  if (Date.now() - openedAt > 2000) proceed();  // tap again to skip ahead
 }
-
-if (intro){
-  spawnPerchedBatch(CLOSED_SPOTS, "closed", 0.35);
-  intro.addEventListener("click", openInvite);
-}
+if (intro) intro.addEventListener("click", openInvite);
 setupReveal();
-if (!intro){ main.classList.add("show"); document.body.classList.remove("locked"); }
-if (location.hash && intro){
+if (!intro){ main.classList.add("show"); document.body.classList.remove("locked"); }   // no intro on the page: show the invitation straight away
+if (location.hash && intro){                    // links like ...#rsvp skip the envelope
   intro.classList.add("gone"); main.classList.add("show"); document.body.classList.remove("locked");
 }
 
