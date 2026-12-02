@@ -685,17 +685,53 @@
 @media (prefers-reduced-motion:reduce){
   .env-perch, .butterfly-layer{ display: none !important; }
 }
-/* ================= PERCHED & SCATTERING BUTTERFLIES (CLOSED & OPEN ENVELOPE) ================= */
+/* ================= ENVELOPE OPENING & BUTTERFLY PULL-UP REVEAL ================= */
 .intro.open .e-flap{
   animation: flapOpen .95s cubic-bezier(.45,.05,.25,1) .28s forwards;
 }
 .intro.open .e-paper{
+  transform: translateY(-54%);
   transition: transform 1.15s cubic-bezier(.28,.72,.2,1) .72s;
 }
-.intro.go .stage{
-  transition-delay: .45s;
+
+/* Kapag hahatakin na ng mga paru-paro ang envelope pataas */
+.intro.pull-up{
+  opacity: 1 !important;
+  pointer-events: none;
+  animation: curtainLift 1.65s cubic-bezier(.34, .06, .22, 1) .18s forwards;
+}
+.intro.pull-up .stage{
+  opacity: 1 !important;
+  animation: envelopeHoist 1.65s cubic-bezier(.34, .06, .22, 1) .18s forwards;
 }
 
+@keyframes curtainLift{
+  0%   { transform: translate3d(0, 0, 0); }
+  12%  { transform: translate3d(0, 1.5vh, 0); } /* bahagyang buwelo bago iangat */
+  100% { transform: translate3d(0, -105vh, 0); }
+}
+
+@keyframes envelopeHoist{
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  12%  { transform: translate3d(0, 1.5vh, 0) scale(1.01); }
+  100% { transform: translate3d(0, -122vh, 0) scale(1.03); }
+}
+
+/* Mismong invitation na sumusunod paakyat mula sa ilalim */
+#invitation.rising{
+  visibility: visible;
+  opacity: 1;
+  transition: none;
+  animation: invitationFollow 1.65s cubic-bezier(.34, .06, .22, 1) .18s forwards;
+}
+
+@keyframes invitationFollow{
+  0%   { transform: translate3d(0, 100vh, 0); }
+  12%  { transform: translate3d(0, 100vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* ================= PERCHED & LIFTING BUTTERFLIES ================= */
 .env-perch{
   position: absolute;
   left: 0;
@@ -711,11 +747,11 @@
   position: absolute;
   left: var(--px, 50%);
   top: var(--py, 50%);
-  width: var(--sz, 36px);
-  height: calc(var(--sz, 36px) * 0.9);
-  margin-left: calc(var(--sz, 36px) * -0.5);
-  margin-top: calc(var(--sz, 36px) * -0.45);
-  filter: drop-shadow(0 5px 6px rgba(20, 10, 4, 0.52));
+  width: var(--sz, 58px);
+  height: calc(var(--sz, 58px) * 0.9);
+  margin-left: calc(var(--sz, 58px) * -0.5);
+  margin-top: calc(var(--sz, 58px) * -0.45);
+  filter: drop-shadow(0 8px 11px rgba(24, 11, 4, 0.58));
   will-change: transform, opacity;
   animation: bfLand 1.05s cubic-bezier(.22, .68, .28, 1) var(--land-delay, .3s) both;
 }
@@ -726,22 +762,48 @@
   display: block;
 }
 
-.p-bfly .bf-wing{
-  animation-duration: .22s;
+.bf-wing{
+  transform-box: view-box;
+  transform-origin: 50px 45px;
+  animation: bfFlapL .24s ease-in-out var(--flap-delay, 0s) infinite alternate;
+}
+.bf-wing-r{
+  transform-origin: 50px 45px;
+  animation-name: bfFlapR;
+}
+@keyframes bfFlapL{
+  0%   { transform: scaleX(1) skewY(0deg); }
+  100% { transform: scaleX(.24) skewY(-8deg); }
+}
+@keyframes bfFlapR{
+  0%   { transform: translate(100px,0) scale(-1,1) skewY(0deg); }
+  100% { transform: translate(100px,0) scale(-.24,1) skewY(-8deg); }
 }
 
+/* Kapag nakadapo: marahang paggalaw ng pakpak */
 .p-bfly.resting{
   animation: none;
   opacity: 1;
   transform: rotate(var(--pr, 0deg)) scale(1);
 }
 .p-bfly.resting .bf-wing{
-  animation-duration: var(--rest-flap, 1.55s);
-  animation-timing-function: ease-in-out;
+  animation-duration: var(--rest-flap, 1.5s);
 }
 
+/* Kapag hinahatak na pataas ang envelope: mabilis na pagpagaspas at nakatingala pataas */
+.p-bfly.pulling{
+  animation: none !important;
+  opacity: 1 !important;
+  transform: rotate(var(--pull-rot, 0deg)) scale(1.06);
+  transition: transform .35s ease;
+}
+.p-bfly.pulling .bf-wing{
+  animation-duration: .13s !important;
+}
+
+/* Batch 1 scatter kapag binubuksan pa lang ang envelope */
 .p-bfly.scatter{
-  animation: bfScatter var(--scat-dur, 1.35s) cubic-bezier(.32, .08, .25, 1) var(--scat-delay, 0s) forwards !important;
+  animation: bfScatter var(--scat-dur, 1.3s) cubic-bezier(.32, .08, .25, 1) var(--scat-delay, 0s) forwards !important;
 }
 .p-bfly.scatter .bf-wing{
   animation-duration: .16s !important;
@@ -771,96 +833,6 @@
   100%{
     opacity: 0;
     transform: translate3d(var(--ox, 160px), var(--oy, -260px), 0) rotate(calc(var(--or) * 1.4)) scale(.65);
-  }
-}
-
-/* ================= FULL-SCREEN BUTTERFLY SWARM TRANSITION ================= */
-.butterfly-layer{
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  overflow: hidden;
-  display: none;
-}
-.butterfly-layer.active{
-  display: block;
-}
-
-.bf-veil{
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 48%, rgba(252,246,232,.92) 0%, rgba(232,222,200,.86) 55%, rgba(214,195,163,.78) 100%);
-}
-.butterfly-layer.swirl .bf-veil{
-  animation: bfVeilPulse 2.55s ease-in-out forwards;
-}
-@keyframes bfVeilPulse{
-  0%   { opacity: 0; }
-  36%  { opacity: .88; }
-  52%  { opacity: .94; }
-  100% { opacity: 0; }
-}
-
-.bf-swarm{
-  position: absolute;
-  inset: 0;
-}
-
-.bfly{
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--sz, 54px);
-  height: calc(var(--sz, 54px) * 0.9);
-  opacity: 0;
-  will-change: transform, opacity;
-  animation: bfFlight var(--dur, 2.3s) cubic-bezier(.25,.62,.32,1) var(--delay, 0s) forwards;
-}
-.bfly svg{
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  display: block;
-}
-
-.bf-wing{
-  transform-box: view-box;
-  transform-origin: 50px 45px;
-  animation: bfFlapL var(--flap, .28s) ease-in-out var(--flap-delay, 0s) infinite alternate;
-}
-.bf-wing-r{
-  transform-origin: 50px 45px;
-  animation-name: bfFlapR;
-}
-@keyframes bfFlapL{
-  0%   { transform: scaleX(1) skewY(0deg); }
-  100% { transform: scaleX(.26) skewY(-7deg); }
-}
-@keyframes bfFlapR{
-  0%   { transform: translate(100px,0) scale(-1,1) skewY(0deg); }
-  100% { transform: translate(100px,0) scale(-.26,1) skewY(-7deg); }
-}
-
-@keyframes bfFlight{
-  0%{
-    opacity: 0;
-    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr)) scale(.35);
-  }
-  16%{ opacity: 1; }
-  44%{
-    opacity: 1;
-    transform: translate3d(var(--mx), var(--my), 0) rotate(var(--mr)) scale(1.06);
-  }
-  62%{
-    opacity: 1;
-    transform: translate3d(calc(var(--mx) + var(--hx)), calc(var(--my) + var(--hy)), 0) rotate(calc(var(--mr) + 10deg)) scale(1.02);
-  }
-  88%{ opacity: .9; }
-  100%{
-    opacity: 0;
-    transform: translate3d(var(--ex), var(--ey), 0) rotate(var(--er)) scale(.75);
   }
 }
 

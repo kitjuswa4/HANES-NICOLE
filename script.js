@@ -201,19 +201,42 @@ function mapUrl(v){
 });
 
 /* ==========================================================
-   3b) SCRIPTS: intro (closed perch -> open card perch -> swarm reveal) & countdown
+   3b) SCRIPTS: intro (perched butterflies -> pull-up reveal) & countdown
    ========================================================== */
 const intro    = document.getElementById("intro");
 const env      = document.getElementById("envelope");
 const main     = document.getElementById("invitation");
 const envPerch = document.getElementById("envPerch");
-const bfLayer  = document.getElementById("butterflyLayer");
-const bfSwarm  = document.getElementById("bfSwarm");
 
-/* Bilang ng segundo pagkatapos i-tap ang envelope bago dumagsa ang butterfly swarm papunta sa invitation */
-const OPEN_HOLD_SECONDS = 5.2;
+/* Ilang segundo pagka-tap bago hatakin ng mga paru-paro ang envelope pataas */
+const OPEN_HOLD_SECONDS = 4.6;
 
-/* Batch 1: Mga paru-parong nakadapo habang NAKASARADO pa ang envelope */
+/* 4 na kulay na tugma sa motif (Gold, Caramel, Cocoa, Ivory) - direktang SVG paths para buo ang kulay */
+const BF_PALETTES = [
+  { fill: "url(#gradGold)",    stroke: "#3A2218", vein: "#5A391E", tip: "#FFF7DF" },
+  { fill: "url(#gradCaramel)", stroke: "#351C0F", vein: "#FFF4DC", tip: "#F8E1C2" },
+  { fill: "url(#gradCocoa)",   stroke: "#C9A875", vein: "#F6E3BC", tip: "#FFFDF8" },
+  { fill: "url(#gradIvory)",   stroke: "#452C1F", vein: "#8A6138", tip: "#9E7B4F" }
+];
+
+function buildButterflySvg(paletteIdx){
+  const p = BF_PALETTES[paletteIdx % BF_PALETTES.length];
+  const half =
+    `<path d="M50,39 C38,20 18,8 7,15 C1,20 4,34 13,43 C22,51 37,49 50,46 Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.6"/>` +
+    `<path d="M50,46 C35,48 15,51 12,63 C10,72 19,79 29,75 C37,72 44,62 50,56 Z" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.6"/>` +
+    `<path d="M47,41 C35,29 21,21 12,20 M46,43 C33,37 20,34 14,35 M46,49 C34,53 21,59 17,65 M47,52 C38,60 31,67 28,71" fill="none" stroke="${p.vein}" stroke-width="0.95" stroke-opacity="0.75" stroke-linecap="round"/>` +
+    `<circle cx="11" cy="19" r="1.4" fill="#FFFDF8"/><circle cx="8" cy="25" r="1.3" fill="#FFFDF8"/><circle cx="10" cy="32" r="1.3" fill="#FFFDF8"/><circle cx="15" cy="65" r="1.3" fill="#FFFDF8"/>`;
+
+  return `<svg viewBox="0 0 100 90" overflow="visible" aria-hidden="true">` +
+    `<g class="bf-wing bf-wing-l">${half}</g>` +
+    `<g class="bf-wing bf-wing-r" transform="translate(100,0) scale(-1,1)">${half}</g>` +
+    `<path d="M48.8,32 Q50,29 51.2,32 L51.6,58 Q50,63 48.4,58 Z" fill="#2E190E"/>` +
+    `<path d="M49,31 C47,23 44,18 40,16 M51,31 C53,23 56,18 60,16" fill="none" stroke="${p.stroke}" stroke-width="1.1" stroke-linecap="round"/>` +
+    `<circle cx="40" cy="16" r="1.3" fill="${p.tip}"/><circle cx="60" cy="16" r="1.3" fill="${p.tip}"/>` +
+  `</svg>`;
+}
+
+/* Batch 1: Mga nakadapo habang nakasarado pa ang envelope */
 const CLOSED_SPOTS = [
   { x: 16, y: 24, size: 54, rot: -24, palette: 0, lx: -140, ly: -110, ox: -220, oy: -260 },
   { x: 34, y: 15, size: 48, rot:  16, palette: 1, lx:  -80, ly: -140, ox: -140, oy: -310 },
@@ -227,16 +250,17 @@ const CLOSED_SPOTS = [
   { x: 85, y: 81, size: 54, rot:  15, palette: 1, lx:  145, ly:   90, ox:  240, oy: -150 }
 ];
 
-/* Batch 2: Mga paru-parong dadapo kapag NAKABUKAS na ang envelope at nakataas na ang card */
+/* Batch 2: Mga dadapo sa nakabukas na envelope & card, at siyang hahatak nito pataas */
 const OPEN_SPOTS = [
-  { x: 27, y: -38, size: 54, rot: -24, palette: 0, lx: -120, ly: -110, ox: -210, oy: -250 },
-  { x: 74, y: -36, size: 56, rot:  22, palette: 3, lx:  120, ly: -110, ox:  210, oy: -250 },
-  { x: 11, y: -14, size: 64, rot: -28, palette: 2, lx: -150, ly:  -60, ox: -240, oy: -220 },
-  { x: 89, y: -13, size: 62, rot:  26, palette: 1, lx:  150, ly:  -60, ox:  240, oy: -220 },
-  { x: 11, y:  16, size: 56, rot:  20, palette: 0, lx: -155, ly:   20, ox: -250, oy: -190 },
-  { x: 89, y:  18, size: 58, rot: -22, palette: 2, lx:  155, ly:   25, ox:  250, oy: -190 },
-  { x: 21, y:  53, size: 68, rot:  24, palette: 1, lx: -135, ly:   80, ox: -220, oy: -170 },
-  { x: 79, y:  54, size: 66, rot: -24, palette: 0, lx:  135, ly:   80, ox:  220, oy: -170 }
+  { x: 50, y: -64, size: 68, rot:   0, pullRot:  0, palette: 0, lx:    0, ly: -130 }, // Pinakatuktok ng flap arch
+  { x: 27, y: -42, size: 58, rot: -18, pullRot: -6, palette: 1, lx: -120, ly: -110 }, // Kaliwang arko ng flap
+  { x: 73, y: -42, size: 58, rot:  18, pullRot:  6, palette: 3, lx:  120, ly: -110 }, // Kanang arko ng flap
+  { x: 11, y: -15, size: 64, rot: -22, pullRot: -8, palette: 2, lx: -150, ly:  -60 }, // Top-left corner ng card
+  { x: 89, y: -15, size: 64, rot:  22, pullRot:  8, palette: 0, lx:  150, ly:  -60 }, // Top-right corner ng card
+  { x:  9, y:  16, size: 56, rot:  16, pullRot: -5, palette: 3, lx: -155, ly:   20 }, // Mid-left edge ng card
+  { x: 91, y:  16, size: 56, rot: -16, pullRot:  5, palette: 1, lx:  155, ly:   20 }, // Mid-right edge ng card
+  { x: 22, y:  53, size: 66, rot:  14, pullRot: -4, palette: 0, lx: -135, ly:   80 }, // Left lace flower
+  { x: 78, y:  53, size: 66, rot: -14, pullRot:  4, palette: 2, lx:  135, ly:   80 }  // Right lace flower
 ];
 
 function spawnPerchedBatch(spots, groupName, baseDelay){
@@ -248,28 +272,32 @@ function spawnPerchedBatch(spots, groupName, baseDelay){
     const b = document.createElement("div");
     b.className = "p-bfly";
     b.dataset.group = groupName;
-    const artId = "#bfArt" + (spot.palette % 4);
     const landDelay = baseDelay + i * 0.08;
 
     b.style.setProperty("--px", spot.x + "%");
     b.style.setProperty("--py", spot.y + "%");
     b.style.setProperty("--sz", spot.size + "px");
     b.style.setProperty("--pr", spot.rot + "deg");
+    b.style.setProperty("--pull-rot", (spot.pullRot || 0) + "deg");
     b.style.setProperty("--lx", spot.lx + "px");
     b.style.setProperty("--ly", spot.ly + "px");
     b.style.setProperty("--lr", (spot.rot - 25) + "deg");
-    b.style.setProperty("--ox", spot.ox + "px");
-    b.style.setProperty("--oy", spot.oy + "px");
-    b.style.setProperty("--or", (spot.ox > 0 ? 32 : -32) + "deg");
+    if (spot.ox != null){
+      b.style.setProperty("--ox", spot.ox + "px");
+      b.style.setProperty("--oy", spot.oy + "px");
+      b.style.setProperty("--or", (spot.ox > 0 ? 32 : -32) + "deg");
+    }
     b.style.setProperty("--land-delay", landDelay + "s");
     b.style.setProperty("--rest-flap", (1.35 + (i % 4) * 0.24) + "s");
     b.style.setProperty("--flap-delay", -(i * 0.22) + "s");
-    b.innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true"><use href="${artId}"/></svg>`;
+    b.innerHTML = buildButterflySvg(spot.palette);
 
     envPerch.appendChild(b);
 
     setTimeout(() => {
-      if (!b.classList.contains("scatter")) b.classList.add("resting");
+      if (!b.classList.contains("scatter") && !b.classList.contains("pulling")){
+        b.classList.add("resting");
+      }
     }, (landDelay + 1.05) * 1000);
   });
 }
@@ -277,8 +305,7 @@ function spawnPerchedBatch(spots, groupName, baseDelay){
 function scatterPerchedButterflies(groupName){
   if (!envPerch) return;
   const selector = groupName ? `.p-bfly[data-group="${groupName}"]` : ".p-bfly";
-  const list = envPerch.querySelectorAll(selector);
-  list.forEach((b, i) => {
+  envPerch.querySelectorAll(selector).forEach((b, i) => {
     b.classList.remove("resting");
     b.style.setProperty("--scat-delay", (i * 0.025) + "s");
     b.style.setProperty("--scat-dur", (1.2 + (i % 4) * 0.12) + "s");
@@ -287,101 +314,13 @@ function scatterPerchedButterflies(groupName){
   });
 }
 
-function createSwarmButterflyEl(cfg){
-  const el = document.createElement("div");
-  el.className = "bfly";
-  const artId = "#bfArt" + (cfg.palette % 4);
-  el.style.setProperty("--sz", cfg.size + "px");
-  el.style.setProperty("--dur", cfg.dur + "s");
-  el.style.setProperty("--delay", cfg.delay + "s");
-  el.style.setProperty("--flap", cfg.flap + "s");
-  el.style.setProperty("--flap-delay", cfg.flapDelay + "s");
-  el.style.setProperty("--sx", cfg.sx);
-  el.style.setProperty("--sy", cfg.sy);
-  el.style.setProperty("--sr", cfg.sr + "deg");
-  el.style.setProperty("--mx", cfg.mx);
-  el.style.setProperty("--my", cfg.my);
-  el.style.setProperty("--mr", cfg.mr + "deg");
-  el.style.setProperty("--hx", cfg.hx + "px");
-  el.style.setProperty("--hy", cfg.hy + "px");
-  el.style.setProperty("--ex", cfg.ex);
-  el.style.setProperty("--ey", cfg.ey);
-  el.style.setProperty("--er", cfg.er + "deg");
-  el.innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true"><use href="${artId}"/></svg>`;
-  return el;
-}
-
-function launchButterflyTransition(){
-  if (!bfLayer || !bfSwarm) return;
-  bfSwarm.innerHTML = "";
-  bfLayer.classList.add("active", "swirl");
-
-  const frag = document.createDocumentFragment();
-  const cols = 7, rows = 6;
-  let idx = 0;
-
-  for (let r = 0; r < rows; r++){
-    for (let c = 0; c < cols; c++){
-      idx++;
-      const jitterX = ((idx * 37) % 13) - 6;
-      const jitterY = ((idx * 53) % 13) - 6;
-      const mx = (c / (cols - 1)) * 104 - 2 + jitterX;
-      const my = (r / (rows - 1)) * 104 - 2 + jitterY;
-
-      const fromCenter = idx % 2 === 0;
-      const sx = fromCenter ? (44 + ((idx * 19) % 14)) : (mx < 50 ? -15 - (idx % 12) : 115 + (idx % 12));
-      const sy = fromCenter ? (46 + ((idx * 23) % 14)) : (108 + (idx % 18));
-
-      const ex = mx + (mx < 50 ? -24 - (idx % 20) : 24 + (idx % 20));
-      const ey = -22 - ((idx * 11) % 28);
-
-      frag.appendChild(createSwarmButterflyEl({
-        palette: idx,
-        size: 76 + ((idx * 19) % 52),
-        dur: 2.35 + ((idx * 7) % 5) * 0.08,
-        delay: ((idx * 13) % 18) * 0.018,
-        flap: 0.22 + (idx % 5) * 0.035,
-        flapDelay: -(idx * 0.05),
-        sx: sx + "vw",
-        sy: sy + "vh",
-        sr: ((idx * 29) % 70) - 35,
-        mx: mx + "vw",
-        my: my + "vh",
-        mr: ((idx * 41) % 60) - 30,
-        hx: ((idx * 17) % 36) - 18,
-        hy: -14 - (idx % 16),
-        ex: ex + "vw",
-        ey: ey + "vh",
-        er: ((idx * 31) % 80) - 40
-      }));
-    }
-  }
-
-  for (let k = 0; k < 14; k++){
-    const mx = 10 + ((k * 29) % 82);
-    const my = 12 + ((k * 37) % 76);
-    frag.appendChild(createSwarmButterflyEl({
-      palette: k + 1,
-      size: 108 + (k % 4) * 18,
-      dur: 2.5,
-      delay: 0.06 + (k % 7) * 0.03,
-      flap: 0.26 + (k % 3) * 0.04,
-      flapDelay: -(k * 0.09),
-      sx: (48 + (k % 5) * 2) + "vw",
-      sy: "54vh",
-      sr: (k % 2 ? 25 : -25),
-      mx: mx + "vw",
-      my: my + "vh",
-      mr: (k % 2 ? -18 : 18),
-      hx: (k % 2 ? 16 : -16),
-      hy: -20,
-      ex: (mx + (mx < 50 ? -35 : 35)) + "vw",
-      ey: "-28vh",
-      er: (k % 2 ? -32 : 32)
-    }));
-  }
-
-  bfSwarm.appendChild(frag);
+/* Simulan ng mga paru-paro ang pagpagaspas nang mabilis para hatakin ang envelope pataas */
+function startButterflyLift(){
+  if (!envPerch) return;
+  envPerch.querySelectorAll('.p-bfly[data-group="open"]').forEach(b => {
+    b.classList.remove("resting");
+    b.classList.add("pulling");
+  });
 }
 
 function setupReveal(){
@@ -392,36 +331,41 @@ function setupReveal(){
   }, { threshold: 0.08 });
   items.forEach(el => { el.classList.add("rv"); io.observe(el); });
 }
-function revealInvitation(){
-  intro.classList.add("leaving");
-  main.classList.add("show");
-  document.body.classList.remove("locked");
-  window.scrollTo(0, 0);
-}
+
 let autoT = null, openPerchT = null, openedAt = 0;
 function proceed(){
   if (intro.classList.contains("go")) return;
   clearTimeout(autoT);
   clearTimeout(openPerchT);
   intro.classList.add("go");
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce){
-    revealInvitation();
     intro.classList.add("gone");
+    main.classList.add("show");
+    document.body.classList.remove("locked");
     main.focus({ preventScroll: true });
     return;
   }
-  scatterPerchedButterflies("open");
-  launchButterflyTransition();
-  setTimeout(revealInvitation, 1050);
+
+  // 1. Mabilis na pagpagaspas ng mga paru-paro habang hinahatak ang envelope pataas
+  startButterflyLift();
+  window.scrollTo(0, 0);
+
+  // 2. Sabay na aangat ang envelope + velvet curtain habang sumusunod ang mismong invitation mula sa ilalim
+  intro.classList.add("pull-up");
+  main.classList.add("show", "rising");
+
+  // 3. Linisin ang intro overlay kapag nakaakyat na nang tuluyan ang envelope
   setTimeout(() => {
     intro.classList.add("gone");
     if (envPerch) envPerch.innerHTML = "";
-    if (bfLayer) bfLayer.classList.remove("active", "swirl");
-    if (bfSwarm) bfSwarm.innerHTML = "";
+    main.classList.remove("rising");
+    document.body.classList.remove("locked");
     main.focus({ preventScroll: true });
-  }, 2800);
+  }, 1900);
 }
+
 function openInvite(){
   if (intro.classList.contains("go")) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -436,8 +380,9 @@ function openInvite(){
     autoT = setTimeout(proceed, OPEN_HOLD_SECONDS * 1000);
     return;
   }
-  if (Date.now() - openedAt > 2600) proceed();
+  if (Date.now() - openedAt > 2300) proceed();
 }
+
 if (intro){
   spawnPerchedBatch(CLOSED_SPOTS, "closed", 0.35);
   intro.addEventListener("click", openInvite);
