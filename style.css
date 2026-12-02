@@ -203,7 +203,8 @@
           text-shadow:0 1px 0 rgba(255,252,245,.85), 0 -1px 1px rgba(42,22,10,.2)}
   .ent .cap{font:italic 400 .82rem/1.45 var(--body);color:#6E4F3A;margin:24px 0 8px}
   .ent .hd{font:600 .84rem var(--body);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 6px;color:#2E180E}
-  .ent .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .ent .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(8px,2.5vw,14px)}
+  .ent .cols .hd{white-space:nowrap;font-size:clamp(.56rem,2.75vw,.84rem);letter-spacing:clamp(.05em,.25vw,.14em)}
   .ent .nm{font:400 .8rem/1.68 var(--body);letter-spacing:.05em;text-transform:uppercase}
   .ent .one{margin:0 auto}
 
