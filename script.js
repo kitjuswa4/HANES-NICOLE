@@ -83,14 +83,18 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
 /* ---------- Entourage ---------- */
 (function renderEntourage(){
   const target = document.getElementById("entourageBody");
-  if (!target) return;                       // entourage section was removed
+  if (!target) return;
   const E = ENTOURAGE, names = (a) => a.map(n => `<div class="nm">${esc(n)}</div>`).join("");
   const two = (hl, l, hr, r) => `<div class="cols"><div><div class="hd">${hl}</div>${names(l)}</div><div><div class="hd">${hr}</div>${names(r)}</div></div>`;
+  const twoCap = (hl, cl, l, hr, cr, r) =>
+    `<div class="cols">` +
+      `<div><div class="hd">${hl}</div><div class="cap" style="margin:0 0 6px">${cl}</div>${names(l)}</div>` +
+      `<div><div class="hd">${hr}</div><div class="cap" style="margin:0 0 6px">${cr}</div>${names(r)}</div>` +
+    `</div>`;
   const one = (h, cap, list) => `<div class="one"><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 4px">${cap}</div>` : ""}${names(list)}</div>`;
-  const nmS = (t) => `<div class="nm" style="white-space:nowrap;font-size:clamp(.6rem,3.2vw,.8rem);letter-spacing:.04em">${esc(t)}</div>`;
-  const stack = (h, cap, list, top) => `<div class="one"${top ? ` style="margin-top:${top}px"` : ""}><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 4px">${cap}</div>` : ""}${list.map(nmS).join("")}</div>`;
   const pairs = E.principal.map(p => `<div class="nm">${esc(p[0])}</div>`).join("");
   const pairsR = E.principal.map(p => `<div class="nm">${esc(p[1])}</div>`).join("");
+
   target.innerHTML =
     (E.officiator ? one("Officiating Minister", "", [E.officiator]) : "") +
     (E.groomFull && E.brideFull ? (() => { const nm1 = (t) => `<div class="nm" style="white-space:nowrap;font-size:clamp(.6rem,3.2vw,.8rem);letter-spacing:.04em">${esc(t)}</div>`;
@@ -100,14 +104,15 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     `<div class="cap">To guide and support us with wisdom and love</div>` +
     `<div class="hd">Principal Sponsors</div><div class="cols"><div>${pairs}</div><div>${pairsR}</div></div>` +
     `<div class="cap" style="margin-top:30px">Secondary Sponsors</div>` +
-    stack("Candle", "To light our path as we begin our forever", E.candle) +
-    stack("Veil", "To clothe us in unity, protection, and devotion", E.veil, 16) +
-    stack("Cord", "To bind us together in love and faithfulness", E.cord, 16) +
+    twoCap(
+      "Candle", "To light our path as we begin our forever", E.candle,
+      "Veil", "To clothe us in unity, protection, and devotion", E.veil
+    ) +
+    `<div style="margin-top:16px">` + one("Cord", "To bind us together in love and faithfulness", E.cord) + `</div>` +
     `<div class="cap">To stand as our closest witnesses and steadfast support</div>` +
     two("Best Man", E.bestMen, "Maid of Honor", E.maidOfHonor) +
     `<div class="cap">To walk with us in joy, friendship, and celebration</div>` +
-    stack("Groomsmen", "", E.groomsmen) +
-    stack("Bridesmaids", "", E.bridesmaids, 16) +
+    two("Groomsmen", E.groomsmen, "Bridesmaids", E.bridesmaids) +
     `<div class="cap">To scatter petals along our path</div>` +
     two("Flower Girls", E.flowerGirls, "Escorts", E.escorts) +
     `<div class="hd" style="margin-top:34px">Wedding Bearers</div>` +
@@ -115,7 +120,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     `<div style="margin-top:16px">` + one("Bible Bearer", "To carry the symbol of our faith", [E.bibleBearer]) + `</div>` +
     `<div style="margin-top:16px">` + one("Coin Bearer", "To carry the symbol of our treasure", [E.coinBearer]) + `</div>`;
 })();
-
 
 /* ---------- Attire illustrations (drawn in code, no images needed) ---------- */
 const SKIN = "#E9C7A6", SKIN2 = "#DDB48F", HAIR = "#2B2420", BARONG = "#F1E5CB";
