@@ -41,8 +41,8 @@ const ENTOURAGE = {
     ["Glennford San Diego", "Aijene Serrano"],
     ["Mark Anthony Pastor", "Aireen Abes"],
     ["Manuel Jamora", "Marites Navarro"],
-    ["Edwin Cruz", "Marinette Indoma"],
-    ["Timothy San Diego", "Jean Rose Gavino"],
+    ["Timothy San Diego", "Marinette Indoma"],
+    ["Edwin Cruz", "Jean Rose Gavino"],
     ["Allan Coronado", "Angielyn Alberio"]
   ],
   candle: ["Prince Isaiah San Diego", "Angela Mae Acibal"],
