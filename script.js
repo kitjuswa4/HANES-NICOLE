@@ -91,7 +91,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
   const pairsR = E.principal.map(p => `<div class="nm">${esc(p[1])}</div>`).join("");
   target.innerHTML =
     (E.officiator ? one("Officiating Minister", "", [E.officiator]) : "") +
-    (E.groomFull && E.brideFull ? two("The Groom", [E.groomFull], "The Bride", [E.brideFull]) : "") +
+    (E.groomFull && E.brideFull ? (() => { const nm1 = (t) => `<div class="nm" style="white-space:nowrap;font-size:clamp(.6rem,3.2vw,.8rem);letter-spacing:.04em">${esc(t)}</div>`;
+      return `<div class="one"><div class="hd">The Groom</div>${nm1(E.groomFull)}</div><div class="one" style="margin-top:16px"><div class="hd">The Bride</div>${nm1(E.brideFull)}</div>`; })() : "") +
     `<div class="cap">With love and the blessing of our beloved parents</div>` +
     two("Parents of the Groom", E.groomParents, "Parents of the Bride", E.brideParents) +
     `<div class="cap">To guide and support us with wisdom and love</div>` +
