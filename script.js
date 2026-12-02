@@ -62,6 +62,24 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(centerMono
 
 const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+
+/* ---------- Keep the names on the opening card on ONE line (shrinks to fit any phone) ---------- */
+function fitNames(){
+  const el = document.querySelector(".p-names"); if (!el) return;
+  el.style.fontSize = ""; el.style.display = "block"; el.style.overflow = "visible";
+  const box = el.parentElement, cs = getComputedStyle(box);
+  const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const inner = document.createElement("span"); inner.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit";
+  inner.innerHTML = el.innerHTML; el.appendChild(inner);
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (inner.getBoundingClientRect().width > room && size > 10){ size -= 0.5; el.style.fontSize = size + "px"; }
+  inner.remove();
+}
+fitNames();
+window.addEventListener("load", fitNames);
+window.addEventListener("resize", fitNames);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+
 /* ---------- Entourage ---------- */
 (function renderEntourage(){
   const target = document.getElementById("entourageBody");
