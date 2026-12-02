@@ -34,7 +34,7 @@ const ENTOURAGE = {
   groomFull: "Hanes Laurence S. San Diego",
   brideFull: "Nicole Armie Jane S. Somido",
   groomParents: ["Jenalyn S. San Diego", "Godfrey P. San Diego"],
-  brideParents: ["Armie S. Somido", "Romeo C. Somido ✝"],
+  brideParents: ["Armie S. Somido", "+Romeo C. Somido"],
   principal: [   // [ gentleman, lady ] pairs
     ["Jay Morales", "Leonora Morales"],
     ["Jonah Mariano", "Nymfa Credo"],

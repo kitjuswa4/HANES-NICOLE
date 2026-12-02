@@ -87,6 +87,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
   const E = ENTOURAGE, names = (a) => a.map(n => `<div class="nm">${esc(n)}</div>`).join("");
   const two = (hl, l, hr, r) => `<div class="cols"><div><div class="hd">${hl}</div>${names(l)}</div><div><div class="hd">${hr}</div>${names(r)}</div></div>`;
   const one = (h, cap, list) => `<div class="one"><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 4px">${cap}</div>` : ""}${names(list)}</div>`;
+  const nmS = (t) => `<div class="nm" style="white-space:nowrap;font-size:clamp(.6rem,3.2vw,.8rem);letter-spacing:.04em">${esc(t)}</div>`;
+  const stack = (h, cap, list, top) => `<div class="one"${top ? ` style="margin-top:${top}px"` : ""}><div class="hd">${h}</div>${cap ? `<div class="cap" style="margin:0 0 4px">${cap}</div>` : ""}${list.map(nmS).join("")}</div>`;
   const pairs = E.principal.map(p => `<div class="nm">${esc(p[0])}</div>`).join("");
   const pairsR = E.principal.map(p => `<div class="nm">${esc(p[1])}</div>`).join("");
   target.innerHTML =
@@ -98,15 +100,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     `<div class="cap">To guide and support us with wisdom and love</div>` +
     `<div class="hd">Principal Sponsors</div><div class="cols"><div>${pairs}</div><div>${pairsR}</div></div>` +
     `<div class="cap" style="margin-top:30px">Secondary Sponsors</div>` +
-    `<div class="cols">` +
-      `<div><div class="hd">Candle</div><div class="cap" style="margin:0 0 4px">To light our path as we begin our forever</div>${names(E.candle)}</div>` +
-      `<div><div class="hd">Veil</div><div class="cap" style="margin:0 0 4px">To clothe us in unity, protection, and devotion</div>${names(E.veil)}</div>` +
-    `</div>` +
-    `<div style="margin-top:20px">` + one("Cord", "To bind us together in love and faithfulness", E.cord) + `</div>` +
+    stack("Candle", "To light our path as we begin our forever", E.candle) +
+    stack("Veil", "To clothe us in unity, protection, and devotion", E.veil, 16) +
+    stack("Cord", "To bind us together in love and faithfulness", E.cord, 16) +
     `<div class="cap">To stand as our closest witnesses and steadfast support</div>` +
     two("Best Man", E.bestMen, "Maid of Honor", E.maidOfHonor) +
     `<div class="cap">To walk with us in joy, friendship, and celebration</div>` +
-    two("Groomsmen", E.groomsmen, "Bridesmaids", E.bridesmaids) +
+    stack("Groomsmen", "", E.groomsmen) +
+    stack("Bridesmaids", "", E.bridesmaids, 16) +
     `<div class="cap">To scatter petals along our path</div>` +
     two("Flower Girls", E.flowerGirls, "Escorts", E.escorts) +
     `<div class="hd" style="margin-top:34px">Wedding Bearers</div>` +
