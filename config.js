@@ -21,7 +21,7 @@ const CONFIG = {
   reception: { name: "Catalina Events Place Rental",  address: "San Jose del Monte, Bulacan", map: "https://maps.app.goo.gl/7eY4jj8LQwDornxM8" },
   // map: paste a Google Maps share link. Leave "" to search by venue name and address.
 
-  rsvpDeadline: "December 15, 2026",
+  rsvpDeadline: "January 3, 2026",
   contacts: [ { name: "Hanes", phone: "+63 9XX XXX XXXX" }, { name: "Nicole", phone: "+63 9XX XXX XXXX" } ],
 
   scriptUrl: "https://script.google.com/macros/s/AKfycbxBcGo0zJOqXq9m2CE9_pE33AGjhcOUMJJaAIkYwwQz4uh6p-GHzVKa1jpnfU6NXWaIrA/exec",                                   // your Google Apps Script Web App URL (ends in /exec)
