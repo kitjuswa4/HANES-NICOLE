@@ -7,13 +7,13 @@
    ========================================================================== */
 
 const CONFIG = {
-  weddingDate: "2027-01-10T15:00:00+08:00",       // ceremony date and time (Philippine time)
+  weddingDate: "2027-01-10T14:30:00+08:00",       // ceremony date and time (Philippine time)
   bride: "Nicole",
   groom: "Hanes",
   city: "San Jose del Monte, Bulacan",
 
-  arrivalTime: "2:30 PM",
-  ceremonyTime: "3:00 PM",
+  arrivalTime: "2:00 PM",
+  ceremonyTime: "2:30 PM",
   receptionTime: "5:00 PM",
   receptionEnd: "10:00 PM",
 
